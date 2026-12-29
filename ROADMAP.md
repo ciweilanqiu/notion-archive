@@ -30,7 +30,7 @@ This roadmap records future work. Items below are proposals, not claims that fea
 19. Downloadable tutorial notes and step checklists.
 20. Video recording walkthroughs for the Media Studio and game controls.
 21. Screen-reader-friendly editing mode and keyboard shortcut reference.
-22. Touch-first controls, gamepad input and responsive arcade layouts.
+22. Touch-first controls and pause/resume for Snake — **implemented**; gamepad input and broader responsive arcade refinements remain future work.
 23. Additional games: puzzle, word game, quiz, platformer and cooperative challenges.
 24. Optional browser-local score history and achievement badges.
 25. Multiplayer and cross-device leaderboards only after authentication, abuse protection and privacy review.
