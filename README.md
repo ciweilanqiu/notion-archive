@@ -139,3 +139,8 @@ Educational examples are intended for learning. Use synthetic data and isolated 
 <p align="center">
   <sub>Public documentation and learning archive · Snapshot: 2026-12-25</sub>
 </p>
+
+
+## Media Studio and Game Arcade
+
+Open the [Ruang Media Studio & Arcade](https://xyznemui.github.io/notion-archive/showcase/media-studio/) for GIF/video looping, sticker creation, WebM loop export, three mini-games, and on-demand video tutorials. Files stay in the browser. Read [the technical guide](showcase/media-studio/README.md).

@@ -178,3 +178,17 @@ The following ideas are a roadmap. They must not be described as available until
 ## Release rule
 
 A roadmap entry moves to “Available now” only after implementation, local validation, GitHub Actions validation, and a short usage note. Features that need a backend, OAuth, personal-data sync, or third-party credentials require a separate architecture and privacy review.
+
+
+## Media, games and tutorials added on 2026-12-29
+
+160. Local GIF and video preview with continuous looping.
+161. Download original image, animated GIF or video without re-encoding.
+162. Transparent 512×512 PNG sticker maker with optional caption.
+163. Video-segment capture to WebM using browser MediaRecorder.
+164. Snake mini-game with keyboard controls and collision logic.
+165. Memory Match with randomized pairs and score tracking.
+166. Reaction-time test with early-click detection.
+167. On-demand tutorial player for direct video URLs and YouTube.
+168. Written walkthroughs for media editing and arcade controls.
+169. Automated media-studio validation and game-engine tests.
