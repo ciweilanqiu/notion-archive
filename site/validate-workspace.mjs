@@ -26,6 +26,8 @@ const required = [
   ["document tasks", 'id="tasks"'],
   ["JSON backup", "ruang-workspace-backup.json"],
   ["Markdown import", 'id="mdFile"'],
+  ["Markdown table parser", "<table><thead><tr>"],
+  ["internal Markdown document links", "data-doc="],
   ["PWA manifest", 'rel="manifest"'],
   ["service worker registration", "serviceWorker.register"],
   ["reduced motion", "prefers-reduced-motion"],
