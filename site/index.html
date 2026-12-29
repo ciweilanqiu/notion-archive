@@ -106,9 +106,6 @@ function drawCommands(q){paletteList.replaceChildren();labels.filter(x=>x[0].toL
 $("#paletteBtn").addEventListener("click",openPalette);paletteSearch.addEventListener("input",()=>drawCommands(paletteSearch.value));modal.addEventListener("click",e=>{if(e.target===modal)closePalette()});
 document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();openPalette()}if(e.key==="Escape")closePalette();if(e.key==="/"&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();search.focus()}});
 drawCommands("");render();
-})();
-</script>
-<script>
 (()=>{"use strict";
 const root=document.getElementById("liveCode"),clock=document.getElementById("liveClock"),commitNode=document.getElementById("liveCommit"),ciNode=document.getElementById("liveWorkflow");
 if(!root)return;
@@ -128,5 +125,8 @@ async function refresh(){try{const [r,c]=await Promise.all([fetch(repo+"/commits
 let index=0;function cycle(){if(!reduced){animate(snippets()[index%2]);index++}}
 refresh();setInterval(refresh,60000);setInterval(cycle,8500);
 })();
-</script></body>
+
+})();
+</script>
+</body>
 </html>
