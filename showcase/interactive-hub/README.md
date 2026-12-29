@@ -81,3 +81,7 @@ Run python3 -m http.server 8080 from the repository root, then open /showcase/in
 ## Automated validation
 
 Run node --check showcase/interactive-hub/app.js and node showcase/interactive-hub/validate.mjs.
+
+## Image transform geometry
+
+The image editor uses a tested geometry helper so 90°/270° rotations swap the pre-rotation draw dimensions and do not crop the output canvas. The validation script checks 0°, 90°, 180°, 270°, square crop and invalid source dimensions.
