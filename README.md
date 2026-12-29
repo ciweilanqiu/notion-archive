@@ -18,6 +18,7 @@
   <a href="https://xyznemui.github.io/notion-archive/showcase/">UI Lab</a> ·
   <a href="showcase/interactive-hub/README.md">Interactive Hub</a> ·
   <a href="CONTRIBUTING.md">Contribute</a> ·
+  <a href="LICENSE">License</a> ·
   <a href="docs/README.md">Documentation</a> ·
   <a href="memories/README.md">Memories</a> ·
   <a href="workspace/README.md">Workspace</a> ·
