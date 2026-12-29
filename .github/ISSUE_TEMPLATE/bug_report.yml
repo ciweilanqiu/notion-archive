@@ -1,0 +1,44 @@
+name: Bug report
+description: Report a reproducible archive, media studio, integration or workflow issue.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Do not include access tokens, customer data, private URLs or personal information."
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      options:
+        - Archive portal
+        - UI Lab
+        - Media Studio
+        - Game Arcade
+        - OpenBSP integration
+        - GitHub Actions
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened?
+      description: Include the exact error and a concise description.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Open … 2. Select … 3. Observe …"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser / OS / Node version
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
