@@ -16,7 +16,7 @@
     input{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:#0e1520;color:var(--text)}
     button{padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:#26364e;color:var(--text);cursor:pointer}
     .actions{display:flex;gap:8px;flex-wrap:wrap}.status{font-size:.85rem;min-height:1.4em;color:var(--muted)}
-    footer{max-width:1120px;margin:auto;padding:0 24px 40px;color:var(--muted)}
+    footer{max-width:1120px;margin:auto;padding:0 24px 40px;color:var(--muted)}\n    :focus-visible{outline:3px solid #91b9ff;outline-offset:3px;border-radius:5px}\n    button:disabled{cursor:not-allowed;opacity:.55}\n    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
   </style>
 </head>
 <body>
@@ -32,7 +32,7 @@
     <a href="../../projects/opensource/README.md">Project catalog</a>
     <a href="../../projects/opensource/INTEGRATION-MAP.md">Integration roadmap</a>
   </div>
-  <section class="grid" id="services" aria-live="polite"></section>
+  <section class="grid" id="services" aria-label="Available integrations" role="list"></section>
 </main>
 <footer>Credentials belong in a server-side secret manager. Review each upstream license before modifying or hosting it. Health-check success confirms only that the public probe responded; it does not verify authorization, data isolation, or production readiness.</footer>
 <script type="module">
@@ -41,19 +41,19 @@
   const root = document.querySelector("#services");
   const key = (id) => "notion-archive.integration-url." + id;
   for (const service of services) {
-    const card = document.createElement("article");
+    const card = document.createElement("article"); card.setAttribute("role","listitem");
     const title = document.createElement("h2"); title.textContent = service.name;
     const category = document.createElement("div"); category.className = "meta"; category.textContent = service.category + " · " + service.integration;
     const description = document.createElement("p"); description.textContent = service.description;
     const label = document.createElement("label"); label.textContent = "Service base URL (optional)";
-    const input = document.createElement("input"); input.type = "url"; input.placeholder = "https://service.example"; input.autocomplete = "off"; input.spellcheck = false; input.value = localStorage.getItem(key(service.id)) || "";
+    const input = document.createElement("input"); input.type = "url"; input.id = "service-url-" + service.id; input.setAttribute("aria-label", service.name + " service base URL"); input.placeholder = "https://service.example"; input.autocomplete = "off"; input.spellcheck = false; input.value = localStorage.getItem(key(service.id)) || "";
     label.append(input);
     const actions = document.createElement("div"); actions.className = "actions";
-    const save = document.createElement("button"); save.type = "button"; save.textContent = "Save URL locally";
-    const check = document.createElement("button"); check.type = "button"; check.textContent = "Test connection"; check.disabled = service.mode !== "http-probe";
+    const save = document.createElement("button"); save.type = "button"; save.textContent = "Save URL locally"; save.setAttribute("aria-label","Save " + service.name + " URL locally");
+    const check = document.createElement("button"); check.type = "button"; check.textContent = "Test connection"; check.setAttribute("aria-label","Test " + service.name + " connection"); check.disabled = service.mode !== "http-probe";
     const links = document.createElement("div"); links.className = "actions";
     for (const [text, href] of [["Upstream",service.repo],["Documentation",service.docs]]) { const a=document.createElement("a");a.textContent=text;a.href=href;a.target="_blank";a.rel="noopener noreferrer";links.append(a); }
-    const status = document.createElement("div"); status.className = "status"; status.textContent = service.mode === "http-probe" ? "Not tested." : "No generic HTTP health endpoint; use the documented integration path.";
+    const status = document.createElement("div"); status.id = "service-status-" + service.id; status.className = "status"; status.setAttribute("role","status"); status.setAttribute("aria-live","polite"); status.setAttribute("aria-atomic","true"); input.setAttribute("aria-describedby",status.id); status.textContent = service.mode === "http-probe" ? "Not tested." : "No generic HTTP health endpoint; use the documented integration path.";
     save.addEventListener("click", () => { try { const value=normalizeBaseUrl(input.value);localStorage.setItem(key(service.id),value);status.textContent="URL saved in this browser. No credentials were stored."; } catch(error) { status.textContent=error.message; } });
     check.addEventListener("click", async () => { try { const value=normalizeBaseUrl(input.value);status.textContent="Checking…";const result=await probeService(service,value);status.textContent=result.message+" "+(typeof result.status==="number"?"HTTP "+result.status:""); } catch(error) { status.textContent=error.message; } });
     actions.append(save,check);card.append(title,category,description,label,actions,links,status);root.append(card);
