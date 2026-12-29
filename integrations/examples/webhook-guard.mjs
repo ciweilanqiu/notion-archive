@@ -32,7 +32,7 @@ export async function verifyStandardWebhook({ payload, headers, secret, now = Da
   const signatures = headers.get("webhook-signature");
   if (!id || !timestampText || !signatures) throw new WebhookVerificationError("missing_headers");
   if (!/^[-A-Za-z0-9_:.]{1,200}$/.test(id)) throw new WebhookVerificationError("invalid_id");
-  if (!/^\\d{1,12}$/.test(timestampText)) throw new WebhookVerificationError("invalid_timestamp");
+  if (!/^\d{1,12}$/.test(timestampText)) throw new WebhookVerificationError("invalid_timestamp");
 
   const timestamp = Number(timestampText);
   if (Math.abs(now / 1000 - timestamp) > toleranceSeconds) throw new WebhookVerificationError("timestamp_out_of_tolerance");
@@ -44,7 +44,7 @@ export async function verifyStandardWebhook({ payload, headers, secret, now = Da
   const key = await crypto.subtle.importKey("raw", keyBytes, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   const signedContent = encoder.encode(id + "." + timestampText + "." + payload);
   const expected = new Uint8Array(await crypto.subtle.sign("HMAC", key, signedContent));
-  const candidates = signatures.split(/\\s+/).filter(Boolean).map(value => value.split(",")).filter(parts => parts.length === 2 && parts[0] === "v1").map(parts => {
+  const candidates = signatures.split(/\s+/).filter(Boolean).map(value => value.split(",")).filter(parts => parts.length === 2 && parts[0] === "v1").map(parts => {
     try { return decodeBase64(parts[1]); } catch { return new Uint8Array(); }
   });
   if (!candidates.some(candidate => equalBytes(expected, candidate))) throw new WebhookVerificationError("signature_mismatch");
@@ -55,8 +55,6 @@ export async function verifyStandardWebhook({ payload, headers, secret, now = Da
   return Object.freeze({ id, timestamp, event });
 }
 
-// The store must implement an atomic insert-if-absent operation (for example a
-// database unique constraint). An in-memory Map is deliberately not accepted.
 export async function claimWebhookEvent(store, eventId, { now = Date.now(), ttlSeconds = 86400 } = {}) {
   if (!store || typeof store.insertIfAbsent !== "function") throw new TypeError("A durable store with atomic insertIfAbsent(key, expiresAt) is required.");
   if (typeof eventId !== "string" || !eventId) throw new TypeError("eventId is required.");
@@ -105,13 +103,11 @@ export async function deliverWithRetry(url, init = {}, {
     } finally {
       clearTimeout(timeout);
     }
-    const delay = Math.min(maxDelayMs, baseDelayMs * (2 ** (attempt - 1)));
-    await sleep(delay);
+    await sleep(Math.min(maxDelayMs, baseDelayMs * (2 ** (attempt - 1))));
   }
   throw new WebhookDeliveryError("Webhook delivery failed.", { status: lastStatus, attempts: maxAttempts });
 }
 
-// Only stable operational fields are allowed; never pass request/event bodies.
 export function sanitizeWebhookLog({ category, status, attempt, durationMs } = {}) {
   const safeCategory = typeof category === "string" && /^[a-z_]{1,48}$/.test(category) ? category : "webhook_event";
   const safeStatus = Number.isInteger(status) && status >= 100 && status <= 599 ? status : undefined;
