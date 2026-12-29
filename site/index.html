@@ -16,7 +16,7 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 @media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:55px}.hero-panel{max-width:520px}.grid,.feature-grid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.quicklinks{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.shell{width:min(100% - 24px,1220px)}.topbar{height:64px}.chip.hide-mobile{display:none}.hero{padding:43px 0 25px}.hero h1{font-size:47px}.lead{font-size:15px}.grid,.feature-grid{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.searchbox{width:100%}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:23px}.quicklinks{grid-template-columns:repeat(2,1fr)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-</style>
+.live-code{padding:17px}.terminal-window{position:relative;z-index:1;overflow:hidden;border:1px solid #7f8eae38;border-radius:15px;background:#080d18;box-shadow:inset 0 1px #ffffff0c,0 14px 38px #0004;color:#dce7ff}.terminal-top{height:39px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-bottom:1px solid #ffffff12;color:#91a1bd;font:10px/1 ui-monospace,SFMono-Regular,Consolas,monospace}.terminal-dots{display:flex;gap:5px}.terminal-dots i{width:7px;height:7px;border-radius:50%;background:#fb7185}.terminal-dots i:nth-child(2){background:#fbbf24}.terminal-dots i:nth-child(3){background:#34d399}.terminal-live{color:#6ee7b7}.terminal-body{min-height:176px;padding:17px 14px;font:11px/2 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.code-line{min-height:22px}.code-muted{color:#65748f;margin-right:12px}.code-green{color:#86efac}.code-cyan{color:#67e8d1}.code-purple{color:#c4b5fd}.code-yellow{color:#fcd38d}.code-caret{display:inline-block;width:7px;height:13px;background:#72ead2;vertical-align:-2px;margin-left:3px;animation:caretBlink 1s steps(2,start) infinite}.terminal-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 13px;border-top:1px solid #ffffff12;color:#8493ad;font:9px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}.terminal-state{color:#6ee7b7}.terminal-caption{position:relative;z-index:1;display:flex;align-items:center;gap:8px;margin-top:13px;color:var(--muted);font-size:10px}.terminal-caption .pulse{flex:none}@keyframes caretBlink{to{visibility:hidden}}@media(max-width:560px){.terminal-body{min-height:160px;font-size:10px}.terminal-foot{font-size:8px}}@media(prefers-reduced-motion:reduce){.code-caret{animation:none;opacity:1}}</style>
 </head>
 <body>
 <div class="shell">
@@ -27,7 +27,15 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 <main>
 <section class="hero">
 <div><div class="eyebrow">A living library for ideas and systems</div><h1>Everything connected.<br><span class="gradient">Nothing lost.</span></h1><p class="lead">Pusat dokumentasi, arsip proyek, panduan teknis, dan catatan kerja. Temukan pengetahuan lebih cepat, jelajahi sistem, dan lanjutkan pekerjaan dari satu ruang.</p><div class="hero-actions"><a class="action primary" href="#explorer">Jelajahi arsip <span>↗</span></a><a class="action" href="https://github.com/xyznemui/notion-archive">Lihat repository</a><a class="action" href="./workspace.html">Buka full workspace ↗</a></div></div>
-<aside class="hero-panel"><div class="panel-head"><span><i class="pulse"></i>ARCHIVE STATUS</span><span>SNAPSHOT · 25 DEC 2026</span></div><div class="panel-title">Your knowledge, organized.</div><div class="panel-sub">One index for projects, systems, and learning.</div><div class="mini-bars" aria-label="Decorative activity chart"><i style="height:32%"></i><i style="height:53%"></i><i style="height:42%"></i><i style="height:76%"></i><i style="height:58%"></i><i style="height:91%"></i><i style="height:68%"></i><i style="height:100%"></i><i style="height:79%"></i><i style="height:88%"></i><i style="height:62%"></i><i style="height:95%"></i></div></aside>
+<aside class="hero-panel live-code" aria-label="Live repository code terminal">
+<div class="panel-head"><span><i class="pulse"></i>LIVE REPOSITORY STREAM</span><span id="liveClock">CONNECTING</span></div>
+<div class="terminal-window">
+<div class="terminal-top"><span class="terminal-dots"><i></i><i></i><i></i></span><span>ruang@archive · main</span><span class="terminal-live">● LIVE</span></div>
+<div class="terminal-body" id="liveCode" aria-live="polite"><div class="code-line"><span class="code-muted">01</span><span class="code-green">const</span> archive = <span class="code-cyan">"notion-archive"</span>;</div><div class="code-line"><span class="code-muted">02</span><span class="code-purple">await</span> connect(repository);</div><div class="code-line"><span class="code-muted">03</span><span class="code-muted">// waiting for live GitHub data…</span></div></div>
+<div class="terminal-foot"><span id="liveCommit">latest commit: loading…</span><span id="liveWorkflow" class="terminal-state">CI: checking</span></div>
+</div>
+<div class="terminal-caption"><span class="pulse"></span> Animated code · live commit & CI status · public GitHub API</div>
+</aside>
 </section>
 <section class="stats" aria-label="Archive statistics"><div class="stat"><strong>40+</strong><span>Curated knowledge files</span></div><div class="stat"><strong>2</strong><span>Core project portfolios</span></div><div class="stat"><strong>27</strong><span>Cloudflare learning guides</span></div><div class="stat"><strong>24</strong><span>Interactive UI experiments</span></div></section>
 <section class="section" id="explorer">
@@ -100,5 +108,25 @@ document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower
 drawCommands("");render();
 })();
 </script>
-</body>
+<script>
+(()=>{"use strict";
+const root=document.getElementById("liveCode"),clock=document.getElementById("liveClock"),commitNode=document.getElementById("liveCommit"),ciNode=document.getElementById("liveWorkflow");
+if(!root)return;
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const repo="https://api.github.com/repos/xyznemui/notion-archive";
+let live={sha:"loading",message:"connecting to GitHub",ci:"checking"};
+const esc=s=>String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const snippets=()=>[
+[{n:"01",t:'<span class="code-green">const</span> project = <span class="code-cyan">"notion-archive"</span>;'},{n:"02",t:'<span class="code-green">const</span> branch = <span class="code-cyan">"main"</span>;'},{n:"03",t:'<span class="code-purple">await</span> syncKnowledge(project);'},{n:"04",t:'<span class="code-muted">// organized docs, tools & workflows</span>'}],
+[{n:"01",t:'<span class="code-green">async function</span> <span class="code-cyan">deployArchive</span>() {'},{n:"02",t:'  <span class="code-purple">const</span> checks = [<span class="code-cyan">"CI"</span>, <span class="code-cyan">"CodeQL"</span>];'},{n:"03",t:'  <span class="code-purple">return await</span> publish(checks);'},{n:"04",t:'}' }],
+[{n:"01",t:'<span class="code-green">const</span> latest = <span class="code-cyan">"'+esc(live.sha)+'"</span>;'},{n:"02",t:'<span class="code-green">const</span> status = <span class="code-yellow">"'+esc(live.ci)+'"</span>;'},{n:"03",t:'<span class="code-purple">if</span> (status === <span class="code-cyan">"success"</span>) {'},{n:"04",t:'  <span class="code-green">console</span>.log(<span class="code-cyan">"all systems go"</span>);'},{n:"05",t:'}'}]
+];
+let timer;
+function render(lines){root.innerHTML=lines.map(x=>'<div class="code-line"><span class="code-muted">'+x.n+'</span>'+x.t+'</div>').join("")+'<div class="code-line"><span class="code-muted">›</span><span class="code-caret"></span></div>'}
+async function animate(lines){clearTimeout(timer);if(reduced){render(lines);return}root.innerHTML="";let i=0;function step(){if(i>=lines.length){timer=setTimeout(()=>animate(snippets()[(Math.floor(Date.now()/8500))%3]),3600);return}const d=document.createElement("div");d.className="code-line";d.innerHTML='<span class="code-muted">'+lines[i].n+'</span>'+lines[i].t;root.append(d);i++;timer=setTimeout(step,480)}step()}
+async function refresh(){try{const [r,c]=await Promise.all([fetch(repo+"/commits/main",{headers:{Accept:"application/vnd.github+json"}}),fetch(repo+"/actions/runs?per_page=1",{headers:{Accept:"application/vnd.github+json"}})]);if(!r.ok||!c.ok)throw Error("GitHub API "+r.status+"/"+c.status);const commit=await r.json(),runs=await c.json(),run=runs.workflow_runs?.[0];live.sha=commit.sha?.slice(0,7)||"unknown";live.message=commit.commit?.message?.split("\n")[0]||"latest commit";live.ci=run?.conclusion||run?.status||"unknown";clock.textContent=new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit",second:"2-digit"});commitNode.textContent="commit "+live.sha+" · "+live.message.slice(0,35);ciNode.textContent="CI: "+live.ci;ciNode.style.color=live.ci==="success"?"#6ee7b7":(["failure","timed_out"].includes(live.ci)?"#fb8c9c":"#fcd38d");await animate(snippets()[2])}catch(e){clock.textContent="API RETRY";ciNode.textContent="CI: unavailable";commitNode.textContent="GitHub data temporarily unavailable";}}
+let index=0;function cycle(){if(!reduced){animate(snippets()[index%2]);index++}}
+refresh();setInterval(refresh,60000);setInterval(cycle,8500);
+})();
+</script></body>
 </html>
