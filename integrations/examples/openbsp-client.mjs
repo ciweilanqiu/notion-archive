@@ -15,8 +15,10 @@ export function createOpenBspClient({ baseUrl, publishableKey, apiKey, fetchImpl
     if (!url.pathname.startsWith("/rest/v1/") && !url.pathname.startsWith("/functions/v1/")) throw new TypeError("Resolved path escaped the OpenBSP API namespace.");
     if (url.origin !== base.origin) throw new TypeError("Cross-origin OpenBSP requests are not allowed.");
     const response = await fetchImpl(url, { method, signal, headers: {
-      apikey: publishableKey, "api-key": apiKey, accept: "application/json",
-      ...(body === undefined ? {} : { "content-type": "application/json" }), ...headers
+      ...headers,
+      apikey: publishableKey, "api-key": apiKey,
+      accept: headers.accept || "application/json",
+      ...(body === undefined ? {} : { "content-type": headers["content-type"] || "application/json" })
     }, ...(body === undefined ? {} : { body: JSON.stringify(body) }) });
     const raw = await response.text();
     let data = null;
