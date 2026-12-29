@@ -41,6 +41,7 @@ jobs:
 
           const path = "projects/opensource/manifest.json";
           const manifest = JSON.parse(fs.readFileSync(path, "utf8"));
+          let changed = false;
           for (const project of manifest.projects) {
             const sha = execFileSync("git", ["-C", project.submodule_path, "rev-parse", "HEAD"], {
               encoding: "utf8"
@@ -48,10 +49,18 @@ jobs:
             if (!/^[0-9a-f]{40}$/.test(sha)) {
               throw new Error(`Invalid upstream commit for ${project.repository}: ${sha}`);
             }
-            project.pinned_commit = sha;
+            if (project.pinned_commit !== sha) {
+              project.pinned_commit = sha;
+              changed = true;
+            }
           }
-          manifest.generated_at = new Date().toISOString().slice(0, 10);
-          fs.writeFileSync(path, JSON.stringify(manifest, null, 2) + "\n");
+          if (changed) {
+            manifest.generated_at = new Date().toISOString().slice(0, 10);
+            fs.writeFileSync(path, JSON.stringify(manifest, null, 2) + "\n");
+            console.log("Updated upstream commit pins in the source catalog.");
+          } else {
+            console.log("All upstream pins are current; no catalog rewrite is needed.");
+          }
           NODE
 
       - name: Validate refreshed upstream catalog
