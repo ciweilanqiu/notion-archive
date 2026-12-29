@@ -18,7 +18,9 @@ The repository includes twelve reusable custom agent profiles in `.github/agents
 | OpenBSP Sync | manual only | Prepare a PR for a newer upstream submodule revision |
 | GitHub Release | version tag push | Generate release notes and publish a release |
 
-If Dependency Graph is disabled or its status is not visible to the workflow token, the hosted Dependency Review job records a notice and skips. The local manifest audit remains available without that GitHub feature.\n\nAll workflows use narrow permissions and explicit triggers. No scheduled workflow or auto-merge routine is created. Upstream OpenBSP updates require a human review of code, migrations, scopes and release notes.
+If Dependency Graph is disabled or its status is not visible to the workflow token, hosted Dependency Review records a notice and skips. The local manifest audit remains available without this GitHub feature.
+
+All workflows use narrow permissions and explicit triggers. No scheduled workflow or auto-merge routine is created. Upstream OpenBSP updates require a human review of code, migrations, scopes and release notes.
 
 ## Maintenance rules
 
@@ -27,6 +29,3 @@ If Dependency Graph is disabled or its status is not visible to the workflow tok
 - Never commit API keys, access tokens, private exports, customer messages or media supplied for private use.
 - Add tests for behavior and update the shipped-feature register only after the implementation is real.
 - Prefer small PRs with a clear purpose, test evidence and rollback note.
-
-
-GitHub's Dependency Review action requires the repository Dependency Graph feature to be enabled. This repository's current setting does not expose that feature to the workflow, so the local manifest audit is used instead. Enable Dependency Graph in repository security settings before reintroducing the hosted Dependency Review action.
