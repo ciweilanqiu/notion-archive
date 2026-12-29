@@ -41,7 +41,7 @@ This roadmap records future work. Items below are proposals, not claims that fea
 27. Read-only readiness diagnostics for Supabase URL, public key and organization API key.
 28. Owner-controlled organization onboarding and least-privilege roles.
 29. WhatsApp, Instagram and TikTok account connection checklists with provider review state.
-30. Webhook signature verification, replay protection, idempotency and delivery observability.
+30. Webhook signature verification, replay protection, idempotency and delivery observability — **reference kit merged; production OpenBSP runtime still blocked on dedicated Supabase project and tenant-isolation review**.
 31. Optional RUA ↔ OpenBSP bridge with a single-writer policy and explicit routing allow-list.
 32. Message and campaign approval queue with opt-in, audit trail and opt-out enforcement.
 33. Account health dashboard for token expiry, permissions, API limits and disconnected accounts.
@@ -83,4 +83,4 @@ This roadmap records future work. Items below are proposals, not claims that fea
 
 ## Definition of done
 
-A roadmap entry can move to “Available now” only after implementation, automated tests, manual browser/device checks, documentation, GitHub Actions success and an updated feature register. A third-party integration additionally needs a verified provider connection and a successful end-to-end test.
+A roadmap entry can move to "Available now" only after implementation, automated tests, manual browser/device checks, documentation, GitHub Actions success and an updated feature register. A third-party integration additionally needs a verified provider connection and a successful end-to-end test.
