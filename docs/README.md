@@ -68,6 +68,10 @@ Each project guide should distinguish:
 - **Illustrative example:** teaching code or diagrams that are not production configuration.
 - **Unverified:** a claim that requires a new live check.
 
+## Security and recovery
+
+Review the [Security and Recovery Operations guide](SECURITY-AND-RECOVERY.md) before adding integrations, changing dependencies, handling credentials, or documenting backup and restore procedures. It defines repository-level checks and explicitly separates documented procedures from controls that have not been verified in external production systems.
+
 ## Contributing and review
 
 Read the [contributing guide](../CONTRIBUTING.md) before editing. New documents should have a clear audience, source links, snapshot dates, code examples labelled as illustrative or tested, and a public-safety review.
