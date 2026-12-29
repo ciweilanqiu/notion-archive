@@ -16,7 +16,7 @@
   <a href="cloudflare/README.md">Learn Cloudflare</a> ·
   <a href="media/README.md">Media Gallery</a> ·
   <a href="https://xyznemui.github.io/notion-archive/showcase/">UI Lab</a> ·
-  <a href="https://xyznemui.github.io/notion-archive/showcase/interactive-hub/">Interactive Hub</a> ·
+  <a href="showcase/interactive-hub/README.md">Interactive Hub</a> ·
   <a href="CONTRIBUTING.md">Contribute</a> ·
   <a href="docs/README.md">Documentation</a> ·
   <a href="memories/README.md">Memories</a> ·
@@ -164,4 +164,4 @@ The archive now tracks [15 highly starred open-source projects](projects/opensou
 
 ## Ruang Interactive Hub
 
-Open the [Interactive Hub](https://xyznemui.github.io/notion-archive/showcase/interactive-hub/) for **42 browser-based interactions**: an attributed anime GIF gallery, productivity timers, developer utilities, color and design tools, local creator tools, unit conversions, and mini-games. The gallery uses GIPHY's hosted embeds with creator/source links; this repository does not redistribute the GIF files. Tools process user input locally in the browser; local notes and favorites stay in that browser.
+Open the [Interactive Hub guide](showcase/interactive-hub/README.md) for **42 browser-based interactions**: an attributed anime GIF gallery, productivity timers, developer utilities, color and design tools, local creator tools, unit conversions, and mini-games. The gallery uses GIPHY's hosted embeds with creator/source links; this repository does not redistribute the GIF files. Tools process user input locally in the browser; local notes and favorites stay in that browser.
