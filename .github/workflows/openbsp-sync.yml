@@ -1,0 +1,38 @@
+name: Sync OpenBSP upstream
+on:
+  workflow_dispatch:
+    inputs:
+      review_note:
+        description: Optional context for the upstream update review
+        required: false
+        type: string
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  update-submodule:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+      - name: Fetch upstream main
+        run: |
+          test -d integrations/open-bsp-api
+          git -C integrations/open-bsp-api fetch origin main
+          git -C integrations/open-bsp-api checkout --detach FETCH_HEAD
+          git add integrations/open-bsp-api
+      - name: Open upstream review pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: automation/openbsp-upstream-sync
+          delete-branch: true
+          commit-message: "chore(openbsp): update upstream submodule pin"
+          title: "chore(openbsp): sync upstream source"
+          body: |
+            Manual upstream sync request.
+            Review migrations, RLS, provider permissions, credentials, and release notes before merging.
+            Context: ${{ inputs.review_note }}
+          labels: documentation
