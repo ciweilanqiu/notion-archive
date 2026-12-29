@@ -30,7 +30,7 @@
 | Agent profiles | 12 profil peran untuk dokumentasi, arsitektur, QA, keamanan, media, integrasi, dan operasi. | [Agent profiles](../.github/agents/README.md) |
 | Workspace exports | Catatan struktur database dan halaman Notion yang diekspor sesuai cakupan arsip. | [Workspace index](../workspace/README.md) |
 | Source archive | Ekspor sumber Notion asli; bukan halaman ringkasan yang dikurasi. | [Archive index](../archive/README.md) |
-| Ruang Knowledge Lab | Peta relasi dokumen dan backlink, perbandingan versi teks/Markdown, serta audit usia dokumen, tautan internal rusak, dan orphan. | Aktif · browser-only | [Knowledge Lab](https://xyznemui.github.io/notion-archive/showcase/knowledge-lab/) |
+| Ruang Knowledge Lab | Peta relasi dokumen, diff server-side, audit freshness, dan riwayat revisi yang tersimpan lintas perangkat. | Aktif · Cloudflare Worker + D1 · shared access key | [Knowledge Lab](https://xyznemui.github.io/notion-archive/showcase/knowledge-lab/) |
 
 ## 4. Otomasi dan pemeliharaan
 
@@ -44,7 +44,7 @@
 ## 5. Cara membaca status fitur
 
 - **Aktif** — halaman atau fitur tersedia di situs.
-- **Browser-only** — pemrosesan dan penyimpanan berlangsung di browser; tidak ada sinkronisasi server kecuali dinyatakan lain.
+- **Browser-only** — pemrosesan dan penyimpanan berlangsung di browser; tidak ada sinkronisasi server kecuali dinyatakan lain. Knowledge Lab sekarang server-backed dan menggunakan workspace cloud terautentikasi.
 - **Read-only** — hanya mengambil dan menampilkan data; tidak mengubah konfigurasi GitHub.
 - **Demo** — menunjukkan pola UI atau data contoh, bukan layanan produksi.
 - **Dokumentasi** — panduan atau catatan; bukan bukti bahwa sistem terkait telah di-deploy.

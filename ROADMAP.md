@@ -53,9 +53,9 @@ This roadmap records future work. Items below are proposals, not claims that fea
 ## Phase D — Archive platform
 
 38. Semantic search with locally generated embeddings and explicit index rebuild.
-39. Knowledge graph and backlinks for imported Markdown — **implemented** in Knowledge Lab; repository-wide semantic indexing and AI-generated related-document discovery remain future work.
-40. Line-level text/Markdown comparison — **implemented** in Knowledge Lab; persistent document version history and visual revision timelines remain future work.
-41. Broken-link and stale-document audit for imported files — **implemented** in Knowledge Lab; scheduled repository-wide crawling and automatic remediation remain future work.
+39. Knowledge graph and backlinks for shared cloud Markdown documents — **implemented** in Knowledge Lab using Cloudflare D1; repository-wide semantic indexing and AI-generated related-document discovery remain future work.
+40. Server-side line-level Markdown comparison and persistent revision history — **implemented** in Knowledge Lab; visual revision timelines remain future work.
+41. Server-side broken-link and stale-document audit for saved workspace documents — **implemented** in Knowledge Lab; scheduled repository-wide crawling and automatic remediation remain future work.
 42. Multi-language content workflow with review status and translation memory.
 43. Offline media downloads with opt-in pinning and storage management.
 44. Optional encrypted sync after threat modeling and security review.
@@ -72,13 +72,14 @@ This roadmap records future work. Items below are proposals, not claims that fea
 - Social channels: publishing and analytics remain gated by provider permissions, account eligibility and app-review approval.
 - Archive: do not publish private Notion pages, message contents, personal account identifiers or secrets.
 
-## Knowledge Lab delivery — 29 Dec 2026
+## Knowledge Lab delivery — cloud workspace migration, 29 Dec 2026
 
-- Added Knowledge Graph Explorer for local Markdown and wiki links, including inbound and outbound relationship inspection.
-- Added Document Diff Studio with a bounded longest-common-subsequence line diff.
-- Added Staleness Radar for update-age bands, unresolved internal links, and orphan-document hints.
-- These tools operate only on files explicitly imported into the current browser tab. There is no upload, backend index, account sync, or automatic retention.
-- The three implementations cover the local-file portions of roadmap items 39–41; broader semantic search, persistent version history, and repository-wide crawling remain out of scope.
+- Migrated Knowledge Graph Explorer, Document Diff Studio, and Staleness Radar from tab-local processing to authenticated Cloudflare Worker + D1 services.
+- Documents are stored in a dedicated APAC D1 database. Graph, diff, and freshness analysis are computed by the server.
+- Added persistent document revisions (latest 20 per document), revision restoration, workspace events, bounded import sizes, strict CORS, and a shared workspace access key held only in Worker secrets.
+- The public Pages client does not persist documents or the access key in browser storage. The access key must be re-entered on another device.
+- This first release uses one shared workspace key, not individual user accounts or role-based access. Per-user identity and tenant separation remain future work.
+- Broader semantic search, AI-generated related-document discovery, and scheduled repository-wide crawling remain out of scope.
 
 ## Definition of done
 
