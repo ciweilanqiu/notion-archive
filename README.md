@@ -5,16 +5,16 @@
 </p>
 
 <p align="center">
-  <strong>Knowledge base · Project records · Cloudflare learning library · Media gallery</strong><br />
+  <strong>Knowledge base · Project records · Cloudflare learning library · Interactive archive portal</strong><br />
   A structured public archive of selected Notion knowledge and technical documentation.
 </p>
 
 <p align="center">
+  <a href="https://xyznemui.github.io/notion-archive/">Open Archive Portal</a> ·
   <a href="projects/README.md">Projects</a> ·
   <a href="cloudflare/README.md">Learn Cloudflare</a> ·
-  <a href="media/README.md">Animation Gallery</a> ·
-  <a href="https://xyznemui.github.io/notion-archive/showcase/">Live UI Lab</a> ·
-  <a href="showcase/README.md">UI Lab Docs</a> ·
+  <a href="media/README.md">Media Gallery</a> ·
+  <a href="https://xyznemui.github.io/notion-archive/showcase/">UI Lab</a> ·
   <a href="CONTRIBUTING.md">Contribute</a> ·
   <a href="docs/README.md">Documentation</a> ·
   <a href="memories/README.md">Memories</a> ·
@@ -24,14 +24,20 @@
 
 ---
 
+## Ruang Archive Portal
+
+The [live archive portal](https://xyznemui.github.io/notion-archive/) is the front door to this repository. It provides a responsive knowledge dashboard with instant document search, category filters, local bookmarks, JSON bookmark export, dark/light themes, and a keyboard command palette. It runs entirely in the browser without an account, backend, analytics beacon, or third-party runtime dependency.
+
+Keyboard shortcuts: **Ctrl/⌘ + K** opens the command palette; **/** focuses archive search; **Esc** closes overlays.
+
 ## At a glance
 
 | Property | Value |
 | --- | --- |
 | Workspace | **Ruang ‽ɴɪ̸͢ʀᴇ** |
-| Repository | `xyznemui/notion-archive` |
+| Repository | \`xyznemui/notion-archive\` |
 | Visibility | **Public** |
-| Default branch | `main` |
+| Default branch | \`main\` |
 | Snapshot date | **25 December 2026** |
 | Main topics | RUA, Cloudflare, DEWAWIBU WEB, agent context, tutorials |
 
@@ -41,6 +47,7 @@ This repository is a public documentation snapshot of selected Notion knowledge.
 
 | If you want to… | Start here |
 | --- | --- |
+| Browse, search, and bookmark the archive | [Ruang Archive Portal](https://xyznemui.github.io/notion-archive/) |
 | Learn Cloudflare from beginner to maintainer | [Cloudflare Learning Hub](cloudflare/README.md) |
 | Understand Workers and Wrangler | [Workers fundamentals](cloudflare/workers-fundamentals.md) |
 | Learn Queues, retries, and idempotency | [Queues and event-driven design](cloudflare/queues-and-events.md) |
@@ -51,7 +58,7 @@ This repository is a public documentation snapshot of selected Notion knowledge.
 | Practice with safe exercises | [Hands-on labs](cloudflare/learning-labs.md) |
 | Understand project decisions | [RUA architecture decisions](cloudflare/architecture-decisions.md) |
 | Explore DEWAWIBU account, payments, and architecture | [DEWAWIBU project guides](projects/README.md) |
-| View all ten animations from the X post | [ARTIFICIAL MESSIAH WAR gallery](media/README.md) |
+| View ten animations from the X post | [ARTIFICIAL MESSIAH WAR gallery](media/README.md) |
 | Try 24 interactive UI features | [Ruang UI Lab](showcase/README.md) |
 | Contribute a source-backed improvement | [Contributing guide](CONTRIBUTING.md) |
 | Find original Notion source records | [Source manifest](SOURCES.md) |
@@ -75,7 +82,7 @@ This repository is a public documentation snapshot of selected Notion knowledge.
 
 ## RUA Cloudflare platform
 
-```mermaid
+\`\`\`mermaid
 flowchart TD
     META[Meta WhatsApp Cloud API] --> MAIN[rua-wa-webhook]
     MAIN --> Q1[[rua-support-events]]
@@ -85,7 +92,7 @@ flowchart TD
     Q2 --> INTEGRATIONS[rua-integrations-worker]
     INTEGRATIONS --> D1
     AGENT[Meta Business Agent] --> CUSTOMER[WhatsApp customer]
-```
+\`\`\`
 
 The [Cloudflare architecture guide](cloudflare/rua-platform.md) explains the components. The [learning path](cloudflare/learning-path.md) teaches the concepts in sequence.
 
@@ -93,24 +100,26 @@ The [Cloudflare architecture guide](cloudflare/rua-platform.md) explains the com
 
 The [ARTIFICIAL MESSIAH WAR gallery](media/README.md) lists all ten animated media attachments from the referenced X post, with public preview images, direct playback links, and creator attribution. The animations remain hosted by X; this repository does not claim ownership or redistribute the original files.
 
-The [Ruang UI Lab](https://xyznemui.github.io/notion-archive/showcase/) is published on GitHub Pages and includes 24 working, browser-based interface interactions: motion, feedback, navigation, charts, controls, validation, and customization. Read the [showcase guide](showcase/README.md) or open the [site landing page](https://xyznemui.github.io/notion-archive/).
+The [Ruang UI Lab](https://xyznemui.github.io/notion-archive/showcase/) contains 24 working browser-based interface interactions. Read the [showcase guide](showcase/README.md) or open the [archive portal](https://xyznemui.github.io/notion-archive/).
 
 ## Archive map
 
-```text
+\`\`\`text
 notion-archive/
-├── assets/                 # Visual assets
-├── archive/raw/            # Long-form Notion exports
-├── cloudflare/             # Tutorials, architecture, and operations
-├── docs/                   # Archive guide and maintenance
-├── documents/              # Operating guides
-├── media/                  # Source-attributed external animation gallery
-├── memories/               # Saved preferences and decisions
-├── profile/                # Workspace About page
-├── projects/               # Curated project overviews and guides
-├── showcase/               # 24 interactive UI demos
-└── workspace/              # Other workspace pages and database notes
-```
+├── .github/workflows/       # Validation and GitHub Pages publishing
+├── archive/raw/             # Long-form Notion exports
+├── assets/                  # Visual assets
+├── cloudflare/              # Tutorials, architecture, and operations
+├── docs/                    # Archive guide and maintenance
+├── documents/               # Operating guides
+├── media/                   # Source-attributed external animation gallery
+├── memories/                # Saved preferences and decisions
+├── profile/                 # Workspace About page
+├── projects/                # Curated project overviews and guides
+├── showcase/                # 24 interactive UI demos
+├── site/                    # Archive portal and automated validation
+└── workspace/               # Other workspace pages and database notes
+\`\`\`
 
 ## Public repository and privacy
 
