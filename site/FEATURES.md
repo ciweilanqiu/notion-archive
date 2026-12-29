@@ -100,77 +100,80 @@ This register distinguishes shipped features from ideas that are not yet impleme
 
 85. Markdown table rendering in the document reader.
 86. Safe internal Markdown link resolution and protected external links.
+87. Previous and next document navigation from the reader.
+88. Copy a shareable deep link to the current document.
+89. Copy fenced code snippets from the reader when clipboard access is available.
 
 ## Planned, not yet implemented
 
 The following ideas are a roadmap. They must not be described as available until code, tests, and documentation are added.
 
-87. True semantic/vector search.
-88. Search filters by date and source type.
-89. Search query operators and saved filter groups.
-90. Search indexing in a Web Worker for very large corpora.
-91. Search snippets with highlighted matching terms.
-92. Import and export in CSV.
-93. Import/export in JSONL.
-94. ZIP archive export.
-95. Per-document reading notes.
-96. Highlight rendering in the article itself.
-97. Annotation editing and deletion controls.
-98. Markdown table rendering.
-99. Task filters for open/completed work.
-100. Task grouping by project.
-101. Calendar view of reading history.
-102. Weekly/monthly reading analytics.
-103. Reading streak calculation with local calendar handling.
-104. Adjustable reading width.
-105. Document previous/next navigation.
-106. Breadcrumb navigation.
-107. Frontmatter property display.
-108. Mermaid diagram rendering.
-109. Syntax highlighting for code blocks.
-110. Copy buttons for code blocks.
-111. GitHub-style Markdown callouts.
-112. Internal links resolved by full archive path.
-113. Backlinks between documents.
-114. Knowledge graph based on internal links.
-115. Related-document recommendations.
-116. Duplicate-document review interface.
-117. Document freshness dashboard.
-118. Content integrity report.
-119. Broken internal-link report.
-120. Accessible reading mode audit.
-121. Keyboard shortcut help panel.
-122. User-configurable accent color.
-123. Language-complete English/Indonesian interface.
-124. Font family and line-height controls.
-125. Screen-reader reading-progress announcements.
-126. Local encrypted notes vault.
-127. Optional WebCrypto encryption for private notes.
-128. IndexedDB storage for larger personal libraries.
-129. Storage usage indicator and cleanup controls.
-130. Backup version migration and validation.
-131. Import ZIP containing Markdown and linked assets.
-132. Local file-system open/save where browser support allows.
-133. Drag-and-drop Markdown import.
-134. Clipboard paste-to-reader.
-135. Install prompt and PWA update notification.
-136. Offline status details and cache size.
-137. Selective offline pinning of documents.
-138. Search export.
-139. Search result pagination / virtual scrolling.
-140. Multi-select bookmarks.
-141. Bookmark folders and tags.
-142. Custom local tags for documents.
-143. User-created collections.
-144. Custom local document metadata.
-145. Per-category reading targets.
-146. Print styles per document type.
-147. Export one document as standalone HTML.
-148. Export notes as PDF via browser print.
-149. Copy selected text as a Markdown quote.
-150. Document version comparison.
-151. Release notes and changelog view.
-152. Optional authenticated sync, only after a separate privacy and security design review.
+90. True semantic/vector search.
+91. Search filters by date and source type.
+92. Search query operators and saved filter groups.
+93. Search indexing in a Web Worker for very large corpora.
+94. Search snippets with highlighted matching terms.
+95. Import and export in CSV.
+96. Import/export in JSONL.
+97. ZIP archive export.
+98. Per-document reading notes.
+99. Highlight rendering in the article itself.
+100. Annotation editing and deletion controls.
+101. Markdown table rendering.
+102. Task filters for open/completed work.
+103. Task grouping by project.
+104. Calendar view of reading history.
+105. Weekly/monthly reading analytics.
+106. Reading streak calculation with local calendar handling.
+107. Adjustable reading width.
+108. Document previous/next navigation.
+109. Breadcrumb navigation.
+110. Frontmatter property display.
+111. Mermaid diagram rendering.
+112. Syntax highlighting for code blocks.
+113. Copy buttons for code blocks.
+114. GitHub-style Markdown callouts.
+115. Internal links resolved by full archive path.
+116. Backlinks between documents.
+117. Knowledge graph based on internal links.
+118. Related-document recommendations.
+119. Duplicate-document review interface.
+120. Document freshness dashboard.
+121. Content integrity report.
+122. Broken internal-link report.
+123. Accessible reading mode audit.
+124. Keyboard shortcut help panel.
+125. User-configurable accent color.
+126. Language-complete English/Indonesian interface.
+127. Font family and line-height controls.
+128. Screen-reader reading-progress announcements.
+129. Local encrypted notes vault.
+130. Optional WebCrypto encryption for private notes.
+131. IndexedDB storage for larger personal libraries.
+132. Storage usage indicator and cleanup controls.
+133. Backup version migration and validation.
+134. Import ZIP containing Markdown and linked assets.
+135. Local file-system open/save where browser support allows.
+136. Drag-and-drop Markdown import.
+137. Clipboard paste-to-reader.
+138. Install prompt and PWA update notification.
+139. Offline status details and cache size.
+140. Selective offline pinning of documents.
+141. Search export.
+142. Search result pagination / virtual scrolling.
+143. Multi-select bookmarks.
+144. Bookmark folders and tags.
+145. Custom local tags for documents.
+146. User-created collections.
+147. Custom local document metadata.
+148. Per-category reading targets.
+149. Print styles per document type.
+150. Export one document as standalone HTML.
+151. Export notes as PDF via browser print.
+152. Copy selected text as a Markdown quote.
+153. Document version comparison.
+154. Release notes and changelog view.
+155. Optional authenticated sync, only after a separate privacy and security design review.
 
 ## Release rule
 
