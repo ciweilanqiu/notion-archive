@@ -46,8 +46,11 @@ jobs:
       - name: Validate archive workspace
         run: node site/validate-workspace.mjs
 
-      - name: Validate generated index builder
-        run: node --check site/build-index.mjs
+      - name: Validate generated index builder and offline worker
+        run: |
+          node --check site/build-index.mjs
+          node --check site/sw.js
+          node -e 'JSON.parse(require("node:fs").readFileSync("site/manifest.webmanifest", "utf8"))'
 
       - name: Validate UI Lab
         run: node showcase/validate.mjs
@@ -61,6 +64,7 @@ jobs:
           rm -rf _site
           mkdir -p _site/data _site/showcase
           node site/build-index.mjs _site/data/documents.json
+          node site/validate-index.mjs _site/data/documents.json
 
           cp site/index.html _site/index.html
           cp site/workspace.html _site/workspace.html
