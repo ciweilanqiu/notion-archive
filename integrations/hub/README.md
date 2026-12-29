@@ -4,7 +4,7 @@ The hub provides a safe local directory for the 15 projects in the open-source c
 
 ## Open
 
-Visit the [Integration Hub](https://xyznemui.github.io/notion-archive/integrations/hub/). It can also be opened directly from this repository at `integrations/hub/index.html`.
+Open the [Integration Hub page](index.html) from this directory. After the next successful GitHub Pages publish, it will be available under `/integrations/hub/` on the archive site.
 
 ## What is implemented
 
