@@ -186,3 +186,17 @@ A roadmap entry moves to “Available now” only after implementation, local va
 157. Integration guide covering channels, API, MCP, CLI, agent and media capabilities.
 158. Dedicated deployment boundary and credential-isolation guidance for OpenBSP.
 159. Documented manual upstream synchronization and review process.
+
+
+## Media, games and tutorials added on 2026-12-29
+
+160. Local GIF and video preview with continuous looping.
+161. Download the original image, animated GIF or video without re-encoding.
+162. Transparent 512 × 512 PNG sticker maker with optional caption.
+163. Video-segment capture to WebM using browser MediaRecorder.
+164. Snake mini-game with keyboard controls and collision logic.
+165. Memory Match with randomized pairs and score tracking.
+166. Reaction-time test with early-click detection.
+167. On-demand tutorial player for direct video URLs and YouTube.
+168. Written walkthroughs for media editing and arcade controls.
+169. Automated media-studio validation and game-engine tests.

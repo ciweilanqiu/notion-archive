@@ -76,3 +76,11 @@ Then open `http://localhost:8080/showcase/` from the repository root.
 GitHub Pages is enabled with **GitHub Actions** as the publishing source. The workflow at `.github/workflows/pages.yml` assembles the site landing page and showcase, validates the output paths, uploads the artifact, and deploys it. Changes to `site/**`, `showcase/**`, or the Pages workflow trigger a new deployment.
 
 Workflow status: [Publish Ruang UI Lab to GitHub Pages](https://github.com/xyznemui/notion-archive/actions/workflows/pages.yml).
+
+
+## Media Studio and Game Arcade
+
+- **Live Media Studio:** https://xyznemui.github.io/notion-archive/showcase/media-studio/
+- [Technical guide](media-studio/README.md)
+
+The separate page adds a continuously looping GIF/video preview, local 512 × 512 PNG sticker maker, WebM loop export, Snake, Memory Match, Reaction Test and an on-demand tutorial player. Chosen media is processed in the browser and not uploaded. See its guide for browser-support limitations.

@@ -144,3 +144,8 @@ Educational examples are intended for learning. Use synthetic data and isolated 
 ## OpenBSP API integration
 
 The full [OpenBSP API source](integrations/open-bsp-api) is pinned as a Git submodule, with an [integration and deployment guide](integrations/OPENBSP-API.md). It adds an independently deployable WhatsApp, Instagram, TikTok, agent/MCP and media-processing platform without merging its database or credentials into RUA, DEWAWIBU WEB, or the static archive.
+
+
+## Media Studio and Game Arcade
+
+Open the [Ruang Media Studio & Arcade](https://xyznemui.github.io/notion-archive/showcase/media-studio/) for a local GIF/video loop player, sticker maker, looped WebM export, three mini-games, and an on-demand tutorial player. Files stay in the browser and are not uploaded. Read [the technical guide](showcase/media-studio/README.md).
