@@ -42,7 +42,7 @@ jobs:
           fi
       - name: Validate Knowledge Lab
         run: |
-          node --check showcase/knowledge-lab/engine.mjs
+          node --check cloudflare/knowledge-lab-api/worker.js
           node --check showcase/knowledge-lab/app.js
           node --check showcase/knowledge-lab/validate.mjs
           node showcase/knowledge-lab/validate.mjs
