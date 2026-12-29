@@ -58,7 +58,60 @@ function renderGraph(){const host=$("#graph");host.replaceChildren();const group
 const featureNames=["Full-text Markdown search","Title-weighted ranking","Search descriptions and body","Saved searches","Category filters and counts","A–Z sorting","Length sorting","Relevance sorting","Grid and list view","Markdown reader","Table of contents","Heading deep links","Reading progress","Word count and reading time","Code block display","Table rendering","Quote rendering","Task extraction","Local task completion","Private note creation","Private note deletion","Quote annotations","Annotation export","Bookmark management","Recent documents","Clear history","Backup JSON export","Backup restore","Markdown file import","Local-only document storage","Markdown file download","Print and PDF flow","Shareable deep links","Copy document URL","Font size adjustment","Focus mode","Text-to-speech","Dark theme","Light theme","Reduced-motion support","Keyboard shortcuts","Command palette","Mobile responsive layout","Accessible controls","PWA manifest","Service worker cache","Offline document reading","Offline indicator","Daily reading goal","Reading minute counter","Category knowledge map","Archive statistics","Content hash metadata","No login requirement","No third-party runtime scripts","No remote fonts","Source attribution","Build-time Markdown catalog","Static publishing","Automated validation","Local preferences","Clearable browser data","No personal data sent to server"];
 function renderAll(){renderFilters();renderResults();renderLocal();renderTasks();renderGraph();$("#features").replaceChildren();featureNames.forEach(t=>{const li=document.createElement("li");li.textContent=t;$("#features").append(li)});$("#savedN").textContent=state.bookmarks.length+state.notes.length;updateGoal();applyTheme()}
 function applyTheme(){if(state.theme==="light")document.documentElement.dataset.theme="light";else document.documentElement.removeAttribute("data-theme")}
-function markdown(md,d){const lines=md.replace(/\r/g,"").split("\n"),out=[];let code=false,buf=[],list=null;function close(){if(list){out.push("</"+list+">");list=null}}for(let i=0;i<lines.length;i++){const l=lines[i];if(l.trim().startsWith("\x60\x60\x60")){close();if(code){out.push("<pre><code>"+esc(buf.join("\n"))+"</code></pre>");buf=[];code=false}else code=true;continue}if(code){buf.push(l);continue}if(!l.trim()){close();continue}const h=l.match(/^(#{1,4})\s+(.+)$/);if(h){close();const n=h[1].length,id=fold(h[2]).replace(/\s+/g,"-");out.push("<h"+n+" id=\""+id+"\">"+esc(h[2])+"</h"+n+">");continue}const b=l.match(/^\s*[-*+]\s+(.+)$/),o=l.match(/^\s*\d+\.\s+(.+)$/);if(b||o){const type=b?"ul":"ol";if(list!==type){close();out.push("<"+type+">");list=type}out.push("<li>"+esc((b||o)[1])+"</li>");continue}if(/^>\s?/.test(l)){close();out.push("<blockquote>"+esc(l.replace(/^>\s?/,""))+"</blockquote>");continue}close();const x=esc(l).replace(/\x60([^\x60]+)\x60/g,"<code>$1</code>").replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/\*([^*]+)\*/g,"<em>$1</em>");out.push("<p>"+x+"</p>")}close();if(code)out.push("<pre><code>"+esc(buf.join("\n"))+"</code></pre>");return out.join("")}
+function inlineMarkdown(source,doc){
+  let html=esc(source);
+  html=html.replace(/\x60([^\x60]+)\x60/g,"<code>$1</code>");
+  html=html.replace(/\[([^\]]+)\]\(([^)]+)\)/g,(whole,label,url)=>{
+    if(url.startsWith("#"))return '<a href="'+esc(url)+'">'+label+"</a>";
+    if(/^https?:\/\//i.test(url)||/^mailto:/i.test(url))return '<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+"</a>";
+    if(/\.md(?:#.*)?$/i.test(url)){
+      const targetUrl=new URL(url,new URL(doc.path,BASE));
+      const basePath=BASE.pathname;
+      const targetPath=decodeURIComponent(targetUrl.pathname.startsWith(basePath)?targetUrl.pathname.slice(basePath.length):targetUrl.pathname.replace(/^\//,""));
+      const target=docs.find(item=>item.path===targetPath||item.path.endsWith("/"+targetPath));
+      if(target)return '<a href="#" data-doc="'+esc(target.id)+'">'+label+"</a>";
+      return label;
+    }
+    return label;
+  });
+  html=html.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/\*([^*]+)\*/g,"<em>$1</em>").replace(/~~([^~]+)~~/g,"<del>$1</del>");
+  return html;
+}
+function markdown(md,doc){
+  const lines=md.replace(/\r/g,"").split("\n"),out=[];
+  let code=false,buffer=[],list=null,table=false;
+  function closeList(){if(list){out.push("</"+list+">");list=null}}
+  function closeTable(){if(table){out.push("</tbody></table>");table=false}}
+  function cells(line){return line.trim().replace(/^\|/,"").replace(/\|$/,"").split("|").map(x=>x.trim())}
+  for(let i=0;i<lines.length;i++){
+    const line=lines[i];
+    if(line.trim().startsWith("\x60\x60\x60")||line.trim().startsWith("~~~")){
+      closeList();closeTable();
+      if(code){out.push("<pre><code>"+esc(buffer.join("\n"))+"</code></pre>");buffer=[];code=false}else code=true;
+      continue;
+    }
+    if(code){buffer.push(line);continue}
+    if(!line.trim()){closeList();closeTable();continue}
+    const heading=line.match(/^(#{1,4})\s+(.+)$/);
+    if(heading){closeList();closeTable();const level=heading[1].length,title=heading[2].replace(/\s+#+\s*$/,""),id=fold(title).replace(/\s+/g,"-");out.push("<h"+level+" id=\""+id+"\">"+inlineMarkdown(title,doc)+"</h"+level+">");continue}
+    if(/^\s*\|/.test(line)&&i+1<lines.length&&/^\s*\|?\s*:?-{3}/.test(lines[i+1])){
+      closeList();closeTable();
+      out.push("<table><thead><tr>"+cells(line).map(cell=>"<th>"+inlineMarkdown(cell,doc)+"</th>").join("")+"</tr></thead><tbody>");
+      table=true;i++;continue;
+    }
+    if(table&&/^\s*\|/.test(line)){out.push("<tr>"+cells(line).map(cell=>"<td>"+inlineMarkdown(cell,doc)+"</td>").join("")+"</tr>");continue}
+    closeTable();
+    const task=line.match(/^\s*[-*]\s+\[([ xX])\]\s+(.+)$/);
+    if(task){if(list!=="ul"){closeList();out.push("<ul>");list="ul"}out.push('<li class="task"><input type="checkbox" disabled '+(task[1].toLowerCase()==="x"?"checked":"")+'> '+inlineMarkdown(task[2],doc)+"</li>");continue}
+    const bullet=line.match(/^\s*[-*+]\s+(.+)$/),ordered=line.match(/^\s*\d+\.\s+(.+)$/);
+    if(bullet||ordered){const type=bullet?"ul":"ol";if(list!==type){closeList();out.push("<"+type+">");list=type}out.push("<li>"+inlineMarkdown((bullet||ordered)[1],doc)+"</li>");continue}
+    if(/^>\s?/.test(line)){closeList();out.push("<blockquote>"+inlineMarkdown(line.replace(/^>\s?/,""),doc)+"</blockquote>");continue}
+    if(/^---+$/.test(line.trim())){closeList();out.push("<hr>");continue}
+    closeList();out.push("<p>"+inlineMarkdown(line,doc)+"</p>");
+  }
+  if(code)out.push("<pre><code>"+esc(buffer.join("\n"))+"</code></pre>");
+  closeList();closeTable();return out.join("\n");
+}
 function openDoc(id,push=true){const d=byId.get(id);if(!d)return;current=d;$("#rTitle").textContent=d.title;$("#rMeta").textContent=d.category+" · "+d.words+" words · "+d.readingMinutes+" min";$("#bookmark").textContent=state.bookmarks.includes(id)?"★":"☆";$("#article").style.setProperty("--fs",state.font+"px");$("#article").innerHTML=markdown(d.content,d);$("#article").classList.toggle("focus",!!state.focus);$("#reader").classList.add("open");document.body.style.overflow="hidden";$("#toc").replaceChildren();(d.headings||[]).forEach(h=>{const a=document.createElement("a");a.textContent=h.title;a.href="#"+fold(h.title).replace(/\s+/g,"-");$("#toc").append(a)});$("#rInfo").textContent=d.path;state.recent=[id,...state.recent.filter(x=>x!==id)].slice(0,12);save();renderLocal();if(push)history.pushState({doc:id},"","?doc="+encodeURIComponent(id));$("#reader").scrollTop=0}
 function closeDoc(push=true){if(!current)return;$("#reader").classList.remove("open");document.body.style.overflow="";if(push)history.pushState({},"",BASE.pathname);current=null;if(window.speechSynthesis)window.speechSynthesis.cancel()}
 function updateGoal(){const mins=state.minutes[new Date().toISOString().slice(0,10)]||0;$("#goalText").textContent=mins+" / "+state.goal+" min";$("#goalbar").style.width=Math.min(100,mins/Math.max(1,state.goal)*100)+"%"}
