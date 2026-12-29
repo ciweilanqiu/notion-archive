@@ -1,0 +1,14 @@
+name = "knowledge-lab-api"
+main = "worker.js"
+compatibility_date = "2026-12-29"
+workers_dev = true
+
+[observability]
+enabled = true
+head_sampling_rate = 1
+
+[[d1_databases]]
+binding = "DB"
+database_name = "knowledge-lab-data"
+database_id = "cc1eb950-3eac-4aca-92da-beda4632434a"
+migrations_dir = "migrations"
