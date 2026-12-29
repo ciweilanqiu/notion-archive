@@ -47,11 +47,11 @@ assert.throws(() => calculateImageGeometry(0, 600, 1024, 0, false), /positive/);
 console.log("Image geometry tests passed: 0°, 90°, 180°, 270°, square crop, and invalid dimensions.");
 
 assert.match(html, /data-tab="profile"/);
-assert.match(app, /ruang-profile-studio-v1/);
+assert.match(js, /ruang-profile-studio-v1/);
 assert.match(app, /Intl\.DateTimeFormat/);
-assert.match(app, /Always Idle/);
+assert.match(js, /Always Idle/);
 assert.match(app, /youtube-nocookie\.com/);
-assert.match(app, /RPC preview generated/);
-assert.match(app, /Bot command:/);
-assert.match(app, /ruang-profile-onboarding/);
+assert.match(js, /RPC preview generated/);
+assert.match(js, /Bot command:/);
+assert.match(js, /ruang-profile-onboarding/);
 console.log("Profile & Presence validation passed: timezone, profile, presence, RPC preview, safe embeds, icons, badges, decor, bot, logs and favorites.");
