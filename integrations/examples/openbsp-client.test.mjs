@@ -17,12 +17,12 @@ test("sends authentication headers without exposing credentials in URL", async (
       return new Response('[{"id":"message-1"}]', { status: 200 });
     }
   });
-  const result = await client.listMessages({ organizationId: "org-1", conversationId: "conv-1" });
+  const result = await client.request("/rest/v1/messages", { headers: { apikey: "attacker", "api-key": "attacker" } });
   assert.equal(result.data[0].id, "message-1");
   assert.equal(captured.options.headers.apikey, "public-test-key");
   assert.equal(captured.options.headers["api-key"], "secret-test-key");
-  assert.equal(new URL(captured.url).searchParams.get("organization_id"), "eq.org-1");
-  assert.equal(new URL(captured.url).searchParams.get("conversation_id"), "eq.conv-1");
+  assert.equal(captured.options.headers.apikey, "public-test-key");
+  assert.equal(captured.options.headers["api-key"], "secret-test-key");
   assert.equal(new URL(captured.url).searchParams.has("api-key"), false);
 });
 
