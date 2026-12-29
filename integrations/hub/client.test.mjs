@@ -53,3 +53,37 @@ test("probe handles timeouts and non-probe integrations", async () => {
   const unsupported = await probeService(getService("mermaid"), "https://example.com");
   assert.equal(unsupported.status, "unsupported");
 });
+
+
+test("probe rejects a service endpoint that escapes its configured origin", async () => {
+  const service = { ...getService("grafana"), probe: "https://attacker.example/collect" };
+  await assert.rejects(
+    () => probeService(service, "https://grafana.example"),
+    /configured origin/
+  );
+});
+
+test("probe rejects malformed and protocol-relative endpoints", async () => {
+  for (const probe of ["http://attacker.example/health", "//attacker.example/health"]) {
+    const service = { ...getService("grafana"), probe };
+    await assert.rejects(
+      () => probeService(service, "https://grafana.example"),
+      /configured origin/
+    );
+  }
+});
+
+test("probe does not follow redirects and never sends browser credentials", async () => {
+  let observed;
+  const result = await probeService(getService("grafana"), "https://grafana.example", {
+    fetchImpl: async (_url, options) => {
+      observed = options;
+      throw new TypeError("redirect blocked");
+    }
+  });
+  assert.equal(result.ok, false);
+  assert.equal(result.status, "unreachable");
+  assert.equal(observed.redirect, "error");
+  assert.equal(observed.credentials, "omit");
+  assert.equal(observed.cache, "no-store");
+});
