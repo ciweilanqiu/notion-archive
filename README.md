@@ -148,7 +148,7 @@ The full [OpenBSP API source](integrations/open-bsp-api) is pinned as a Git subm
 
 ## Media Studio and Game Arcade
 
-Open the [Ruang Media Studio & Arcade](https://xyznemui.github.io/notion-archive/showcase/media-studio/) for a local GIF/video loop player, sticker maker, looped WebM export, three mini-games, and an on-demand tutorial player. Files stay in the browser and are not uploaded. Read [the technical guide](showcase/media-studio/README.md).
+Open the [Ruang Media Studio & Arcade](https://xyznemui.github.io/notion-archive/showcase/media-studio/) for a local GIF/video loop player, sticker maker, video-to-GIF export, looped WebM export, three mini-games, and an on-demand tutorial player. Files stay in the browser and are not uploaded. Read [the technical guide](showcase/media-studio/README.md).
 
 
 ## Roadmap
