@@ -22,6 +22,14 @@ test("encodes a valid GIF89a stream with infinite looping", () => {
   assert.equal(countImageDescriptors(bytes), 2);
 });
 
+test("encodes larger frames without variable-width dictionary overflow", () => {
+  const pixels = new Uint8ClampedArray(320 * 320 * 4);
+  for (let i = 0; i < pixels.length; i += 4) { pixels[i] = (i / 4) & 255; pixels[i + 1] = (i / 16) & 255; pixels[i + 2] = (i / 64) & 255; pixels[i + 3] = 255; }
+  const bytes = encodeGif({ width: 320, height: 320, frames: [pixels] });
+  assert.equal(new TextDecoder().decode(bytes.slice(0, 6)), "GIF89a");
+  assert.ok(bytes.length > 320 * 320);
+});
+
 test("rejects unsafe dimensions and excessive frame counts", () => {
   const frame = new Uint8ClampedArray(4);
   assert.throws(() => encodeGif({ width: 1024, height: 1, frames: [frame] }), RangeError);
