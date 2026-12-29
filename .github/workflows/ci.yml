@@ -28,6 +28,10 @@ jobs:
           if [ -f showcase/media-studio/validate.mjs ]; then
             node showcase/media-studio/validate.mjs
           fi
+      - name: Test integration hub adapters
+        run: node --test integrations/hub/client.test.mjs
+      - name: Check integration hub modules
+        run: node --check integrations/hub/registry.mjs && node --check integrations/hub/client.mjs
       - name: Test OpenBSP client when present
         run: |
           if [ -f integrations/examples/openbsp-client.test.mjs ]; then
