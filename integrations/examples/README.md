@@ -1,6 +1,6 @@
 # OpenBSP integration examples
 
-These examples use synthetic IDs only.
+These examples use synthetic IDs only and are server-side references. They do not connect real social accounts or enable production message routing.
 
 ## JavaScript client
 
@@ -24,16 +24,27 @@ console.log("Messages returned:", data.length);
 
 Run tests with `node --test integrations/examples/openbsp-client.test.mjs`.
 
-## Signed webhook (Deno)
+## Webhook verification, deduplication and delivery
 
-`deno-webhook.ts` verifies the raw request body using Standard Webhooks. Set `OPENBSP_WEBHOOK_SIGNING_SECRET` as a runtime secret. The sample verifies the event envelope only; it does not determine message direction or route replies. Before any side effect, inspect the pinned upstream event schema, durably deduplicate by event ID and enforce single-writer routing.
+- `deno-webhook.ts` verifies the raw request body using the pinned Standard Webhooks package. Set `OPENBSP_WEBHOOK_SIGNING_SECRET` as a runtime secret. It is a verification-only sample; it does not route inbound/outbound messages.
+- `webhook-guard.mjs` provides a dependency-free Standard Webhooks verifier for Node 22+/Deno-compatible Web Crypto runtimes, bounded retry delivery, and a durable-store idempotency contract.
+- `claimWebhookEvent` deliberately requires an injected atomic `insertIfAbsent` implementation backed by a database unique constraint or equivalent durable primitive. An in-memory Map is not a production deduplication store.
+- `deliverWithRetry` retries network failures, timeouts, HTTP 408/425/429 and 5xx responses with bounded exponential backoff. Permanent 4xx responses are not retried. Use a stable delivery ID and receiver-side idempotency key for outbound retries.
+
+Run the full webhook suite with:
+
+```bash
+node --test integrations/examples/webhook-guard.test.mjs
+```
+
+The tests use synthetic secrets, payloads and in-memory fake stores only. They do not contact providers.
 
 ## Required production controls
 
 - Use a dedicated OpenBSP organization and API key per deployment boundary.
 - Store credentials in a secret manager; never in Git, browser JavaScript, issue comments, or logs.
-- Verify webhook signatures against the raw body and reject stale/invalid deliveries.
-- Deduplicate deliveries by webhook event ID before side effects.
+- Verify signatures against the exact raw body and reject stale/invalid deliveries.
+- Deduplicate deliveries by webhook event ID using an atomic, durable store before side effects.
 - Use one responder per conversation and explicit message ownership.
 - Apply account scopes and tenant authorization on the server, not in the UI.
 - Test with synthetic contacts before connecting real social accounts.
@@ -42,8 +53,4 @@ See the main integration guide at ../OPENBSP-API.md and upstream README at https
 
 ## Scope note
 
-This is a small server-side reference client for message reads and writes, not a replacement for the full OpenBSP API or its MCP server. Confirm request and response fields against the pinned upstream schema before adding other operations.
-
-## Repository validation
-
-The Markdown link workflow checks the maintained integration entry points. Preserved raw Notion exports remain historical snapshots and are not rewritten merely to silence external link checks.
+This is a small server-side reference client and webhook reliability kit, not a replacement for the full OpenBSP API or its MCP server. Confirm request and response fields against the pinned upstream schema before adding other operations.
