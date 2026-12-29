@@ -2,6 +2,10 @@
 
 This repository combines selected Notion exports, curated project records, educational material, and source-attributed external media. Use this page to navigate the knowledge base and understand the evidence behind each document.
 
+## Canonical feature map
+
+Start with the [Feature Directory](FEATURE-DIRECTORY.md) for a grouped index of every published experience, project area, integration, and automation. It distinguishes live browser features, read-only dashboards, demos, documentation, and roadmap work.
+
 ## Recommended reading paths
 
 ### New reader
