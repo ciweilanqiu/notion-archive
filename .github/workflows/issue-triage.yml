@@ -13,12 +13,12 @@ jobs:
         with:
           script: |
             const issue = context.payload.issue;
-            const text = (issue.title + "\\n" + (issue.body || "")).toLowerCase();
+            const text = (issue.title + "\n" + (issue.body || "")).toLowerCase();
             const labels = [];
-            if (/\\b(bug|error|broken|failure|crash|not working)\\b/.test(text)) labels.push("bug");
-            if (/\\b(readme|docs?|tutorial|guide|documentation)\\b/.test(text)) labels.push("documentation");
-            if (/\\b(feature|enhancement|support|add|implement|request)\\b/.test(text)) labels.push("enhancement");
-            if (/\\b(question|how do i|how to)\\b/.test(text)) labels.push("question");
+            if (/\b(bug|error|broken|failure|crash|not working)\b/.test(text)) labels.push("bug");
+            if (/\b(readme|docs?|tutorial|guide|documentation)\b/.test(text)) labels.push("documentation");
+            if (/\b(feature|enhancement|support|add|implement|request)\b/.test(text)) labels.push("enhancement");
+            if (/\b(question|how do i|how to)\b/.test(text)) labels.push("question");
             if (labels.length) {
               await github.rest.issues.addLabels({
                 owner: context.repo.owner,
