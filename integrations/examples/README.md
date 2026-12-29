@@ -4,7 +4,7 @@ These examples use synthetic IDs only.
 
 ## JavaScript client
 
-The openbsp-client.mjs wrapper provides required apikey/api-key headers, HTTPS-only remote URLs, same-origin REST/Edge Function path allowlisting, structured errors, bounded message listing and validated message insertion.
+The openbsp-client.mjs wrapper provides required apikey/api-key headers that callers cannot override, HTTPS-only remote URLs, normalized same-origin REST/Edge Function path allowlisting, structured errors, bounded message listing and validated message insertion.
 
 Example:
 
