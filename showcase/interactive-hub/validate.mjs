@@ -48,9 +48,9 @@ console.log("Image geometry tests passed: 0°, 90°, 180°, 270°, square crop, 
 
 assert.match(html, /data-tab="profile"/);
 assert.match(js, /ruang-profile-studio-v1/);
-assert.match(app, /Intl\.DateTimeFormat/);
+assert.match(js, /Intl\.DateTimeFormat/);
 assert.match(js, /Always Idle/);
-assert.match(app, /youtube-nocookie\.com/);
+assert.match(js, /youtube-nocookie\.com/);
 assert.match(js, /RPC preview generated/);
 assert.match(js, /Bot command:/);
 assert.match(js, /ruang-profile-onboarding/);
