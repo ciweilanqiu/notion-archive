@@ -18,6 +18,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Validate Command Center dashboard
+        run: node dashboard/validate.mjs
       - name: Validate archive pages
         run: |
           node site/validate.mjs
