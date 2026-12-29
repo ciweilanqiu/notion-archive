@@ -79,7 +79,7 @@ This repository is a public documentation snapshot of selected Notion knowledge.
 | Explore DEWAWIBU account, payments, and architecture | [DEWAWIBU project guides](projects/README.md) |
 | View ten animations from the X post | [ARTIFICIAL MESSIAH WAR gallery](media/README.md) |
 | Try 24 interactive UI features | [Ruang UI Lab](showcase/README.md) |
-| Map Markdown knowledge, compare documents, and audit stale links | [Ruang Knowledge Lab](showcase/knowledge-lab/README.md) |
+| Shared cloud workspace: map Markdown knowledge, compare revisions, restore history, and audit stale links | [Ruang Knowledge Lab](showcase/knowledge-lab/README.md) |
 | Contribute a source-backed improvement | [Contributing guide](CONTRIBUTING.md) |
 | Find original Notion source records | [Source manifest](SOURCES.md) |
 
