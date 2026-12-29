@@ -15,6 +15,10 @@ export async function probeService(service, baseUrl, { fetchImpl = fetch, timeou
     return { ok: false, status: "unsupported", message: "This service uses a link, package, or export integration rather than an HTTP health probe." };
   }
   const base = normalizeBaseUrl(baseUrl);
+  if (typeof service.probe !== "string" || !service.probe.startsWith("/") ||
+      service.probe.startsWith("//") || /[?#\\\\]/.test(service.probe)) {
+    throw new TypeError("Probe must be a same-origin absolute path without query strings or fragments.");
+  }
   const endpoint = new URL(service.probe.replace(/^\/+/, ""), base.endsWith("/") ? base : base + "/");
   if (endpoint.origin !== new URL(base).origin) throw new TypeError("Probe endpoint must remain on the configured origin.");
   const controller = new AbortController();
