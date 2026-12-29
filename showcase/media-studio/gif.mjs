@@ -3,13 +3,13 @@ const LIMITS = { maxFrames: 50, maxDimension: 512 };
 function paletteIndex(r, g, b, a) {
   if (a < 128) return 0;
   const quantized = (r >> 5) * 32 + (g >> 5) * 4 + (b >> 6);
-  return Math.min(255, quantized + 1);
+  return Math.round(quantized * 254 / 255) + 1;
 }
 
 function buildPalette() {
   const palette = new Uint8Array(256 * 3);
   for (let i = 1; i < 256; i++) {
-    const q = i - 1;
+    const q = Math.round((i - 1) * 255 / 254);
     palette[i * 3] = Math.round(((q >> 5) & 7) * 255 / 7);
     palette[i * 3 + 1] = Math.round(((q >> 2) & 7) * 255 / 7);
     palette[i * 3 + 2] = Math.round((q & 3) * 255 / 3);
