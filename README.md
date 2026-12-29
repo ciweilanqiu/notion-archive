@@ -1,6 +1,13 @@
 # Notion Archive
 
 <p align="center">
+  <a href="https://github.com/xyznemui/notion-archive/actions/workflows/pages.yml"><img src="https://github.com/xyznemui/notion-archive/actions/workflows/pages.yml/badge.svg" alt="GitHub Pages deployment"></a>
+  <a href="https://github.com/xyznemui/notion-archive/actions"><img src="https://img.shields.io/github/actions/workflow/status/xyznemui/notion-archive/pages.yml?label=Pages%20build" alt="Pages build status"></a>
+  <a href="https://github.com/xyznemui/notion-archive"><img src="https://img.shields.io/github/repo-size/xyznemui/notion-archive?label=repository%20size" alt="Repository size"></a>
+  <a href="https://github.com/xyznemui/notion-archive/commits/main"><img src="https://img.shields.io/github/last-commit/xyznemui/notion-archive/main" alt="Last commit"></a>
+</p>
+
+<p align="center">
   <img src="assets/archive-cover.svg" alt="Notion Archive — Ruang" width="100%" />
 </p>
 
@@ -29,7 +36,11 @@
 
 ---
 
-## Ruang Command Center\n\nThe [Ruang Command Center](https://xyznemui.github.io/notion-archive/dashboard/) is a colorful live dashboard for repository health, GitHub Actions runs, deployment activity, issues, pull requests, and the 15-project upstream catalog. It reads public GitHub data directly, refreshes every five minutes, and stores no GitHub token.\n\n## Ruang Archive Portal
+## Ruang Command Center
+
+The [Ruang Command Center](https://xyznemui.github.io/notion-archive/dashboard/) is a colorful live dashboard for repository health, GitHub Actions runs, deployment activity, issues, pull requests, and the 15-project upstream catalog. It reads public GitHub data directly, refreshes every five minutes, and stores no GitHub token.
+
+## Ruang Archive Portal
 
 The [live archive portal](https://xyznemui.github.io/notion-archive/) is the front door to this repository. It provides a responsive knowledge dashboard with instant document search, category filters, local bookmarks, JSON bookmark export, dark/light themes, and a keyboard command palette. It runs entirely in the browser without an account, backend, analytics beacon, or third-party runtime dependency. The [interactive workspace](https://xyznemui.github.io/notion-archive/workspace.html) adds generated full-text Markdown search, a document reader, a heading outline, reading progress, local notes, quote annotations, saved searches, checklists, Markdown import, JSON backup/restore, a reading goal, and a PWA/offline cache. Personal workspace data stays in the current browser and is not synced to the repository.
 
@@ -40,9 +51,9 @@ Keyboard shortcuts: **Ctrl/⌘ + K** opens the command palette; **/** focuses ar
 | Property | Value |
 | --- | --- |
 | Workspace | **Ruang ‽ɴɪ̸͢ʀᴇ** |
-| Repository | \`xyznemui/notion-archive\` |
+| Repository | `xyznemui/notion-archive` |
 | Visibility | **Public** |
-| Default branch | \`main\` |
+| Default branch | `main` |
 | Snapshot date | **25 December 2026** |
 | Main topics | RUA, Cloudflare, DEWAWIBU WEB, agent context, tutorials |
 
@@ -89,7 +100,7 @@ This repository is a public documentation snapshot of selected Notion knowledge.
 
 ## RUA Cloudflare platform
 
-\`\`\`mermaid
+```mermaid
 flowchart TD
     META[Meta WhatsApp Cloud API] --> MAIN[rua-wa-webhook]
     MAIN --> Q1[[rua-support-events]]
@@ -99,7 +110,7 @@ flowchart TD
     Q2 --> INTEGRATIONS[rua-integrations-worker]
     INTEGRATIONS --> D1
     AGENT[Meta Business Agent] --> CUSTOMER[WhatsApp customer]
-\`\`\`
+```
 
 The [Cloudflare architecture guide](cloudflare/rua-platform.md) explains the components. The [learning path](cloudflare/learning-path.md) teaches the concepts in sequence.
 
@@ -111,7 +122,7 @@ The [Ruang UI Lab](https://xyznemui.github.io/notion-archive/showcase/) contains
 
 ## Archive map
 
-\`\`\`text
+```text
 notion-archive/
 ├── .github/workflows/       # Validation and GitHub Pages publishing
 ├── archive/raw/             # Long-form Notion exports
@@ -126,7 +137,7 @@ notion-archive/
 ├── showcase/                # 24 interactive UI demos
 ├── site/                    # Archive portal and automated validation
 └── workspace/               # Other workspace pages and database notes
-\`\`\`
+```
 
 ## Public repository and privacy
 
