@@ -59,7 +59,7 @@ test("probe rejects a service endpoint that escapes its configured origin", asyn
   const service = { ...getService("grafana"), probe: "https://attacker.example/collect" };
   await assert.rejects(
     () => probeService(service, "https://grafana.example"),
-    /configured origin/
+    /same-origin absolute path/
   );
 });
 
@@ -68,7 +68,7 @@ test("probe rejects malformed and protocol-relative endpoints", async () => {
     const service = { ...getService("grafana"), probe };
     await assert.rejects(
       () => probeService(service, "https://grafana.example"),
-      /configured origin/
+      /same-origin absolute path/
     );
   }
 });
