@@ -28,7 +28,7 @@ assert.match(app, /createElementNS/);
 assert.doesNotMatch(app, /\bfetch\s*\(/, "Knowledge Lab must not upload documents through fetch");
 assert.match(css, /prefers-reduced-motion/);
 assert.match(readme, /Browser-only/);
-assert.match(readme, /Tidak ada upload/);
+assert.match(readme, /not uploaded/i);
 
 const docs = [
   { id: "intro", path: "intro.md", content: "---\nupdated: 2026-12-20\n---\n# Intro\n\nSee [[Guide]] and [reference](./reference.md).\n\n[Missing](./missing.md)" },
