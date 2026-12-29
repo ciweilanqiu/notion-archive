@@ -98,3 +98,8 @@ If a secret is accidentally committed, rotate it immediately. Deleting the curre
 - [ ] No secrets or personal data are present.
 - [ ] Third-party media has appropriate permission and attribution.
 - [ ] The relevant index/README is updated.
+
+
+## License and upstream components
+
+Unless a file or directory states otherwise, original documentation, examples, and UI code authored for this repository are offered under the MIT License in [LICENSE](LICENSE). This repository contains separately licensed Git submodules and third-party media embeds. The root license does not relicense those upstream projects, their dependencies, trademarks, or media; consult each upstream repository's own license and attribution notices before copying, modifying, or deploying its code.

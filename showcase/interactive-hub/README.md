@@ -85,3 +85,39 @@ Run node --check showcase/interactive-hub/app.js and node showcase/interactive-h
 ## Image transform geometry
 
 The image editor uses a tested geometry helper so 90°/270° rotations swap the pre-rotation draw dimensions and do not crop the output canvas. The validation script checks 0°, 90°, 180°, 270°, square crop and invalid source dimensions.
+
+
+## Profile & Presence Studio — 20+ additional interactions
+
+The Profile & Presence tab adds editable local profile identity, handle and bio, avatar/banner preview, profile JSON export, IANA timezone manager with favorites, live timezone clocks, activity status (online/idle/DND/offline), Always Idle display mode, activity type/text, RPC payload preview, safe play-embed preview (YouTube privacy-enhanced, Vimeo, GIPHY, Spotify, SoundCloud), profile icon picker, decorative badge collection, accent/decor patcher with reset, onboarding checklist, general preferences, local bot command simulator, bounded live event log, profile favorites, and compact layout. This expands the hub beyond the original 42 tools.
+
+### Important integration boundaries
+
+- Always Idle only pins the visual status in this browser; it does not change an external account's presence.
+- RPC builder outputs example JSON; it does not connect to Discord IPC, OAuth, or a running desktop client.
+- Bot core is a local command simulator, not a hosted bot or account automation.
+- Embeds are allowlisted HTTPS previews. Providers may apply their own cookie, content, or autoplay restrictions.
+- Profile/avatar/banner, timezone choices, badges, favorites, logs, and settings stay in localStorage or browser object URLs. Avatar/banner file bytes are not uploaded or persisted after a page reload.
+- Badge labels are decorative and do not imply identity verification.
+
+
+| 43 | Editable profile identity | Display name, handle, bio and live profile card |
+| 44 | Avatar image preview | Local image preview with file-size guard |
+| 45 | Banner image preview | Local banner image preview |
+| 46 | Profile JSON export | Download profile settings |
+| 47 | Global timezone manager | Add IANA timezone, live clocks and favorite zones |
+| 48 | Activity status | Online, idle, DND and offline display states |
+| 49 | Always Idle | Pin the local presence preview to Idle |
+| 50 | Activity details | Playing/listening/watching/streaming/competing text |
+| 51 | RPC payload builder | Preview a rich-presence JSON object |
+| 52 | Play embeds | Allowlisted HTTPS YouTube, Vimeo, GIPHY, Spotify and SoundCloud |
+| 53 | Profile icon picker | Choose from built-in symbols |
+| 54 | Badge collection | Decorative profile badges |
+| 55 | Decor presets | Glow, minimal, glass and neon styles |
+| 56 | Theme patcher | Change accent CSS token and restore defaults |
+| 57 | Onboarding checklist | Persist setup progress locally |
+| 58 | General preferences | Compact preview and motion preference |
+| 59 | Bot command simulator | Local help, status, profile, time, badges and ping |
+| 60 | Live event log | Bounded 30-entry local activity log |
+| 61 | Profile favorites | Save profile presets in local browser storage |
+| 62 | Profile image tools | Local avatar/banner preview and profile export |

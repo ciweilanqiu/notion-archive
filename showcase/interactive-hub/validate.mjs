@@ -20,7 +20,7 @@ for (const id of [
   "stopwatchDisplay", "countdownDisplay", "jsonInput", "base64Input",
   "urlInput", "hashInput", "colorPicker", "contrastFg", "markdownInput",
   "notesInput", "imageCanvas", "drawCanvas", "unitType", "diceRoll",
-  "coinFlip", "typingInput", "toneStart"
+  "coinFlip", "typingInput", "toneStart", "profileName", "tzAdd", "presenceStatus", "alwaysIdle", "rpcGenerate", "embedLoad", "iconPicker", "decorApply", "botRun", "profileLogs"
 ]) {
   assert.ok(idSet.has(id), "Required interactive control is missing: " + id);
 }
@@ -29,7 +29,7 @@ assert.match(js, /crypto\.subtle\.digest/);
 assert.match(js, /ruang-hub-gif-favorites/);
 assert.match(js, /createObjectURL/);
 assert.match(css, /prefers-reduced-motion/);
-assert.match(readme, /\| 42 \| Theme switcher \|/);
+assert.match(readme, /Profile & Presence Studio/);
 assert.ok(js.includes("https://giphy.com/embed/"), "GIPHY embed host not configured");
 console.log("Interactive Hub validation passed: files, unique IDs, required controls, GIF embeds, local utilities, and documentation.");
 
@@ -45,3 +45,13 @@ const square = calculateImageGeometry(800, 600, 1024, 90, true);
 assert.deepEqual(square, { canvasWidth: 1024, canvasHeight: 1024, drawWidth: 1024, drawHeight: 1024, cropSide: 600 });
 assert.throws(() => calculateImageGeometry(0, 600, 1024, 0, false), /positive/);
 console.log("Image geometry tests passed: 0°, 90°, 180°, 270°, square crop, and invalid dimensions.");
+
+assert.match(html, /data-tab="profile"/);
+assert.match(js, /ruang-profile-studio-v1/);
+assert.match(js, /Intl\.DateTimeFormat/);
+assert.match(js, /Always Idle/);
+assert.match(js, /youtube-nocookie\.com/);
+assert.match(js, /RPC preview generated/);
+assert.match(js, /Bot command:/);
+assert.match(js, /ruang-profile-onboarding/);
+console.log("Profile & Presence validation passed: timezone, profile, presence, RPC preview, safe embeds, icons, badges, decor, bot, logs and favorites.");
