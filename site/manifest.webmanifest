@@ -1,0 +1,32 @@
+{
+  "name": "Ruang Archive — Knowledge Command Center",
+  "short_name": "Ruang Archive",
+  "description": "Dokumentasi proyek dan arsip pengetahuan yang dapat dicari dan dibaca offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090d18",
+  "theme_color": "#090d18",
+  "orientation": "any",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "./assets/pwa-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Cari arsip",
+      "url": "./#explorer",
+      "description": "Cari dokumentasi"
+    },
+    {
+      "name": "Catatan lokal",
+      "url": "./#notes",
+      "description": "Buka catatan pribadi lokal"
+    }
+  ]
+}
