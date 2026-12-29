@@ -28,6 +28,13 @@ jobs:
           if [ -f showcase/media-studio/validate.mjs ]; then
             node showcase/media-studio/validate.mjs
           fi
+      - name: Validate Interactive Hub when present
+        run: |
+          if [ -f showcase/interactive-hub/validate.mjs ]; then
+            node --check showcase/interactive-hub/app.js
+            node --check showcase/interactive-hub/validate.mjs
+            node showcase/interactive-hub/validate.mjs
+          fi
       - name: Test integration hub adapters
         run: node --test integrations/hub/client.test.mjs
       - name: Check integration hub modules
