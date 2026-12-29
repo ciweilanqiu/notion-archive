@@ -125,6 +125,7 @@ function renderRadar(){
 $("#exportRadar").addEventListener("click",()=>{
   const rows=[["path","title","updated","status","age_days","inbound_links","outbound_links","broken_links","orphan"]];
   radarResults.forEach(item=>rows.push([item.path,item.title,item.updated,item.status,item.ageDays??"",item.inbound,item.outbound,item.brokenLinks,item.orphan?"yes":"no"]));
-  const csv=rows.map(row=>row.map(value=>'"'+String(value).replace(/"/g,'""')+'"').join(",")).join("\r\n");downloadText("ruang-staleness-radar.csv",csv,"text/csv;charset=utf-8")
+  const encodeCell=value=>{let text=String(value);if(/^[\u0000-\u0020]*[=+\-@]/.test(text))text="\'"+text;return '"\'+text.replace(/"/g,'""')+'"\'};
+  const csv=rows.map(row=>row.map(encodeCell).join(",")).join("\r\n");downloadText("ruang-staleness-radar.csv",csv,"text/csv;charset=utf-8")
 });
 refreshWorkspace();
