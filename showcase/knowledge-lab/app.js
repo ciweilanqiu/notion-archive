@@ -26,7 +26,7 @@ function disconnect(message="Workspace terputus. Masukkan access key untuk mengh
 $("#authForm").addEventListener("submit",async event=>{
   event.preventDefault();const key=$("#accessKey").value.trim();if(key.length<24){setStatus("Access key tidak valid","Masukkan workspace access key yang diberikan untuk proyek ini.");return;}
   accessToken=key;$("#authForm button").disabled=true;
-  try{const session=await api("/v1/session");if(!session.authenticated)throw new Error("Workspace tidak dapat diverifikasi.");setConnected(true);await refreshWorkspace();setStatus("Terhubung ke cloud workspace", "Penyimpanan: Cloudflare D1 · workspace: "+session.workspace+" · lintas perangkat.");}
+  try{const session=await api("/v1/session");if(!session.authenticated)throw new Error("Workspace tidak dapat diverifikasi.");setConnected(true);$("#accessKey").value="";await refreshWorkspace();setStatus("Terhubung ke cloud workspace", "Penyimpanan: Cloudflare D1 · workspace: "+session.workspace+" · lintas perangkat.");}
   catch(error){disconnect("Gagal menghubungkan workspace.");setStatus("Gagal terhubung",error.message);}
   finally{$("#authForm button").disabled=false;}
 });
@@ -130,5 +130,4 @@ $("#exportRadar").addEventListener("click",()=>{
   const encode=value=>{let text=String(value);if(/^[\u0000-\u0020]*[=+\-@]/.test(text))text="'"+text;return '"'+text.replace(/"/g,'""')+'"';};downloadText("ruang-staleness-radar.csv",rows.map(row=>row.map(encode).join(",")).join("\r\n"),"text/csv;charset=utf-8");
 });
 function renderRadarWhenDisconnected(){renderOverview(null);renderRadar();}
-$("#historyDoc").addEventListener("change",loadHistory);
 setConnected(false);renderRadarWhenDisconnected();setStatus("Workspace belum terhubung","Masukkan workspace access key untuk memuat data tersimpan.");
