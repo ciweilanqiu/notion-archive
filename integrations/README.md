@@ -7,13 +7,13 @@ This directory contains integrations that complement the Notion Archive without 
 - [Integration and operating guide](OPENBSP-API.md)
 - [Secure JavaScript client and signed webhook examples](examples/README.md)
 - [Upstream repository](https://github.com/matiasbattocchia/open-bsp-api)
-- Local source path: \`integrations/open-bsp-api\` (Git submodule)
+- Local source path: `integrations/open-bsp-api` (Git submodule)
 
 Initialize or refresh the source checkout:
 
-\`\`\`bash
+```bash
 git submodule update --init --recursive
-\`\`\`
+```
 
 The submodule pins a specific upstream commit. Update it deliberately through the documented sync workflow and review the resulting diff before merging.
 

@@ -45,7 +45,7 @@ Open `integrations/open-bsp-api/README.md` and follow its upstream self-host dep
 
 ## Runnable integration examples
 
-See [integrations/examples](examples/README.md) for a dependency-light JavaScript client, automated tests, and a Deno Standard Webhooks verification handler. These examples are server-side only and use synthetic IDs. They do not provision a Supabase project or connect social accounts.
+See [integrations/examples](examples/README.md) for a dependency-light JavaScript client, automated tests, and a Deno Standard Webhooks verification handler. These examples are server-side only and use synthetic IDs. The webhook sample verifies signatures only and does not route inbound/outbound messages. They do not provision Supabase or connect social accounts.
 
 ## Safe integration with RUA
 

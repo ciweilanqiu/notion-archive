@@ -4,11 +4,11 @@ These examples use synthetic IDs only.
 
 ## JavaScript client
 
-The openbsp-client.mjs wrapper provides required apikey/api-key headers that callers cannot override, HTTPS-only remote URLs, normalized same-origin REST/Edge Function path allowlisting, structured errors, bounded message listing and validated message insertion.
+The openbsp-client.mjs wrapper enforces required apikey/api-key headers, HTTPS for remote URLs, same-origin REST/Edge Function paths, bounded message reads and explicit message insertion. API key headers are normalized against case-variant overrides and redirects are rejected. Error responses are sanitized; raw provider bodies are never copied into exceptions.
 
 Example:
 
-\`\`\`js
+```js
 import { createOpenBspClient } from "./openbsp-client.mjs";
 const client = createOpenBspClient({
   baseUrl: process.env.OPENBSP_URL,
@@ -20,13 +20,13 @@ const { data } = await client.listMessages({
   limit: 25
 });
 console.log("Messages returned:", data.length);
-\`\`\`
+```
 
-Run tests with node --test integrations/examples/openbsp-client.test.mjs.
+Run tests with `node --test integrations/examples/openbsp-client.test.mjs`.
 
 ## Signed webhook (Deno)
 
-deno-webhook.ts verifies the raw request body using Standard Webhooks before accepting an event. Set OPENBSP_WEBHOOK_SIGNING_SECRET as a runtime secret. The sample ignores outgoing organization-authored messages and leaves deduplication/queue handoff to the application.
+`deno-webhook.ts` verifies the raw request body using Standard Webhooks. Set `OPENBSP_WEBHOOK_SIGNING_SECRET` as a runtime secret. The sample verifies the event envelope only; it does not determine message direction or route replies. Before any side effect, inspect the pinned upstream event schema, durably deduplicate by event ID and enforce single-writer routing.
 
 ## Required production controls
 

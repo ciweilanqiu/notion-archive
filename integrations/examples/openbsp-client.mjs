@@ -14,19 +14,30 @@ export function createOpenBspClient({ baseUrl, publishableKey, apiKey, fetchImpl
     const url = new URL(path, base);
     if (!url.pathname.startsWith("/rest/v1/") && !url.pathname.startsWith("/functions/v1/")) throw new TypeError("Resolved path escaped the OpenBSP API namespace.");
     if (url.origin !== base.origin) throw new TypeError("Cross-origin OpenBSP requests are not allowed.");
-    const response = await fetchImpl(url, { method, signal, headers: {
-      ...headers,
-      apikey: publishableKey, "api-key": apiKey,
-      accept: headers.accept || "application/json",
-      ...(body === undefined ? {} : { "content-type": headers["content-type"] || "application/json" })
-    }, ...(body === undefined ? {} : { body: JSON.stringify(body) }) });
+    const requestHeaders = new Headers(headers);
+    // Normalize names to avoid case-variant header overrides.
+    requestHeaders.set("apikey", publishableKey);
+    requestHeaders.set("api-key", apiKey);
+    if (!requestHeaders.has("accept")) requestHeaders.set("accept", "application/json");
+    if (body !== undefined && !requestHeaders.has("content-type")) {
+      requestHeaders.set("content-type", "application/json");
+    }
+    const response = await fetchImpl(url, {
+      method,
+      signal,
+      redirect: "error",
+      headers: requestHeaders,
+      ...(body === undefined ? {} : { body: JSON.stringify(body) })
+    });
+    if (!response.ok) {
+      // Provider error bodies can contain customer data. Do not echo them.
+      throw new OpenBspError("OpenBSP request failed with HTTP " + response.status, {
+        status: response.status,
+      });
+    }
     const raw = await response.text();
     let data = null;
     if (raw) { try { data = JSON.parse(raw); } catch { data = raw; } }
-    if (!response.ok) {
-      const message = data && typeof data === "object" && data.message ? data.message : "OpenBSP request failed with HTTP " + response.status;
-      throw new OpenBspError(message, { status: response.status, details: data });
-    }
     return { data, status: response.status, headers: response.headers };
   }
   function listMessages({ organizationId, conversationId, limit = 50, offset = 0 }) {
