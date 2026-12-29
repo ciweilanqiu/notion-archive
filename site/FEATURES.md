@@ -200,3 +200,16 @@ A roadmap entry moves to “Available now” only after implementation, local va
 167. On-demand tutorial player for direct video URLs and YouTube.
 168. Written walkthroughs for media editing and arcade controls.
 169. Automated media-studio validation and game-engine tests.
+
+
+## Roadmap extension
+
+Future media, games, tutorials, OpenBSP operations and archive enhancements are documented in [ROADMAP.md](../ROADMAP.md). These are planned capabilities, not shipped features.
+
+
+## GIF export added on 2026-12-29
+
+170. Export a local video segment as an animated GIF with Netscape repeat=0 infinite-loop metadata.
+171. GIF export guardrails: maximum 5 seconds, 320 × 320 pixels, 10 fps and 50 frames.
+172. Browser-side GIF89a encoder with a fixed 3-3-2 palette, binary transparency and bounded literal-only LZW output.
+173. Automated GIF stream tests for frame descriptors, loop metadata, transparency and unsafe input limits.
