@@ -2,7 +2,7 @@ import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { join, relative } from "node:path";
 
 const root = process.cwd();
-const ignored = new Set([".git", "node_modules", "_site", "dist", "coverage", ".deno"]);
+const ignored = new Set([".git", "node_modules", "_site", "dist", "coverage", ".deno", "upstream", "integrations/open-bsp-api"]);
 const manifests = [];
 const lockfiles = [];
 
