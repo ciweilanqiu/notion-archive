@@ -20,6 +20,8 @@ jobs:
           node-version: 22
       - name: Validate Command Center dashboard
         run: node dashboard/validate.mjs
+      - name: Validate changelog
+        run: node scripts/check-changelog.mjs
       - name: Validate archive pages
         run: |
           node site/validate.mjs
