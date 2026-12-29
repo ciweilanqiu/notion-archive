@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<meta name="description" content="Ruang Command Center — live repository health, automation, releases, issues, and open-source portfolio dashboard.">
+<title>Ruang Command Center — Notion Archive</title>
+<style>
+:root{color-scheme:dark;--bg:#090e1d;--panel:#111a2d;--panel2:#17233b;--text:#f2f5ff;--muted:#96a5c2;--line:#26334d;--purple:#a78bfa;--cyan:#67e8d1;--pink:#f9a8d4;--blue:#7ab7ff;--green:#6ee7a8;--yellow:#fcd38d;--red:#fb8c9c;--shadow:0 18px 55px #02061770}
+:root[data-theme=light]{color-scheme:light;--bg:#f2f5fb;--panel:#fff;--panel2:#f7f8fd;--text:#17213a;--muted:#64718a;--line:#dfe5f0;--purple:#7357df;--cyan:#078c7d;--pink:#c45492;--blue:#347ed0;--green:#168b58;--yellow:#a76a00;--red:#d0445b;--shadow:0 15px 45px #26365415}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#7958db20,transparent 32%),radial-gradient(ellipse at 90% 8%,#1bbba51b,transparent 28%),var(--bg);color:var(--text);font:14px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;color:inherit}.wrap{max-width:1480px;margin:auto;padding:0 28px}
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:-.04em}.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,var(--purple),var(--cyan));display:grid;place-items:center;color:#101426;font-weight:950;box-shadow:0 8px 28px #8b7cf64a}.brand small{display:block;font-size:9px;letter-spacing:.2em;color:var(--muted);font-weight:700}.navright{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.pill,.btn{border:1px solid var(--line);background:var(--panel);border-radius:11px;padding:8px 12px;font-size:12px}.btn:hover,.pill:hover{border-color:var(--purple)}.status-live{display:flex;align-items:center;gap:7px;color:var(--green);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 5px color-mix(in srgb,var(--green) 18%,transparent)}
+main{padding:30px 0 70px}.hero{display:flex;justify-content:space-between;align-items:end;gap:20px;padding:28px 0 25px}.eyebrow{font-size:10px;font-weight:850;letter-spacing:.19em;color:var(--cyan);text-transform:uppercase}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.02;letter-spacing:-.065em;margin:10px 0}.grad{background:linear-gradient(95deg,var(--purple),var(--cyan),var(--pink));color:transparent;background-clip:text}.hero p{color:var(--muted);max-width:690px;margin:0}.hero-actions{display:flex;gap:9px;flex-wrap:wrap}.primary{border:0;background:linear-gradient(110deg,#b8a5ff,#6fe4d0);color:#11152a;font-weight:850}.meta{font-size:11px;color:var(--muted);margin-top:12px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:27px 0 13px;gap:15px}.section-title h2{font-size:15px;margin:0;letter-spacing:-.02em}.section-title span{font-size:11px;color:var(--muted)}
+.grid{display:grid;gap:14px}.stats{grid-template-columns:repeat(6,minmax(0,1fr))}.card{background:linear-gradient(145deg,var(--panel),color-mix(in srgb,var(--panel2) 75%,var(--bg)));border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:var(--shadow);min-width:0}.stat{position:relative;overflow:hidden;min-height:116px}.stat:after{content:"";position:absolute;width:100px;height:100px;border-radius:50%;right:-40px;bottom:-55px;background:var(--glow);filter:blur(3px);opacity:.18}.stat-top{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:11px}.icon{width:30px;height:30px;display:grid;place-items:center;border-radius:10px;background:color-mix(in srgb,var(--glow) 16%,transparent);color:var(--glow);font-size:15px}.value{font-size:29px;font-weight:850;letter-spacing:-.06em;margin-top:10px;font-variant-numeric:tabular-nums}.sub{font-size:10px;color:var(--muted);margin-top:1px}
+.two{grid-template-columns:1.35fr 1fr}.three{grid-template-columns:1fr 1fr 1fr}.wide{grid-column:span 2}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.panel-head h3{font-size:13px;margin:0}.panel-head small{color:var(--muted);font-size:10px}
+.chart{height:180px;display:flex;align-items:end;gap:7px;padding:12px 2px 24px;border-bottom:1px solid var(--line);position:relative}.bar-col{flex:1;height:100%;display:flex;align-items:end;justify-content:center;position:relative;min-width:0}.bar{width:min(25px,75%);min-height:3px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--cyan),var(--purple));box-shadow:0 4px 15px #7c75eb40;transition:height .4s}.bar-col label{position:absolute;bottom:-23px;font-size:9px;color:var(--muted);white-space:nowrap}.legend{display:flex;gap:13px;flex-wrap:wrap;color:var(--muted);font-size:10px;margin-top:12px}.legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;background:var(--cyan)}
+.health{display:grid;gap:11px}.health-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;font-size:11px}.health-row span:first-child{color:var(--muted)}.badge{border-radius:99px;padding:4px 8px;font-size:9px;font-weight:850;letter-spacing:.05em;text-transform:uppercase;background:#64748b22;color:var(--muted)}.success{background:#22c55e20;color:var(--green)}.failure{background:#ef444420;color:var(--red)}.pending{background:#f59e0b20;color:var(--yellow)}.neutral{background:#8b9ab51d;color:var(--muted)}
+.run-list,.activity-list,.issue-list{display:grid;gap:9px}.run,.activity,.issue{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 11px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);font-size:11px}.run-main,.activity-main{min-width:0}.run-title,.activity-title{font-weight:750;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.run-meta,.activity-meta{color:var(--muted);font-size:10px;margin-top:2px}.project-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.project{padding:14px;border-radius:13px;border:1px solid var(--line);background:var(--panel2);min-width:0}.project strong{display:block;font-size:12px}.project small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.project .license{display:inline-block;margin-top:9px;padding:3px 7px;border-radius:7px;font-size:9px;background:#8b7cf51a;color:var(--purple)}.project a{color:var(--cyan);font-size:10px}
+.links{display:flex;gap:8px;flex-wrap:wrap}.link-chip{border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:11px;color:var(--muted);background:var(--panel2)}.link-chip:hover{color:var(--text);border-color:var(--purple)}
+.empty,.muted{color:var(--muted);font-size:11px}.error{color:var(--yellow)}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-top:25px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:10px}
+.skeleton{height:22px;border-radius:7px;background:linear-gradient(90deg,var(--panel2),var(--line),var(--panel2));background-size:200% 100%;animation:shimmer 1.5s infinite}@keyframes shimmer{to{background-position:-200% 0}}
+@media(max-width:1050px){.stats{grid-template-columns:repeat(3,1fr)}.project-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:720px){.wrap{padding:0 15px}.nav{height:auto;min-height:64px}.hero{display:block;padding-top:24px}.hero-actions{margin-top:18px}.stats{grid-template-columns:repeat(2,1fr)}.two,.three{grid-template-columns:1fr}.wide{grid-column:auto}.project-grid{grid-template-columns:repeat(2,1fr)}.run,.activity,.issue{align-items:flex-start}.navright .pill{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="../"><span class="logo">R</span><span>RUANG <small>COMMAND CENTER</small></span></a><div class="navright"><span class="status-live"><i class="dot"></i> Live data</span><span class="pill" id="updatedAt">Menghubungkan…</span><button class="btn" id="refresh">↻ Refresh</button><button class="btn" id="theme">◐ Tema</button></div></div></header>
+<main class="wrap">
+<section class="hero"><div><div class="eyebrow">Repository intelligence · real-time overview</div><h1>One archive.<br><span class="grad">Full visibility.</span></h1><p>Pusat kendali Notion Archive: pantau kesehatan repositori, aktivitas CI/CD, deployment, backlog, dan ekosistem open-source dalam satu layar.</p><div class="meta">Sumber data: GitHub REST API publik · <span id="repoName">xyznemui/notion-archive</span> · Tidak memerlukan token atau login.</div></div><div class="hero-actions"><a class="btn primary" href="https://github.com/xyznemui/notion-archive" target="_blank" rel="noreferrer">Open repository ↗</a><a class="btn" href="https://github.com/xyznemui/notion-archive/actions" target="_blank" rel="noreferrer">Actions ↗</a></div></section>
+<div class="section-title"><h2>01 / Repository pulse</h2><span>Data repositori aktual, bukan angka contoh</span></div>
+<div class="grid stats">
+<article class="card stat" style="--glow:var(--purple)"><div class="stat-top">Stars <span class="icon">★</span></div><div class="value" id="stars">—</div><div class="sub">Apresiasi komunitas</div></article>
+<article class="card stat" style="--glow:var(--cyan)"><div class="stat-top">Forks <span class="icon">⑂</span></div><div class="value" id="forks">—</div><div class="sub">Salinan komunitas</div></article>
+<article class="card stat" style="--glow:var(--pink)"><div class="stat-top">Watchers <span class="icon">◉</span></div><div class="value" id="watchers">—</div><div class="sub">Pengamat repositori</div></article>
+<article class="card stat" style="--glow:var(--yellow)"><div class="stat-top">Open issues <span class="icon">◎</span></div><div class="value" id="issues">—</div><div class="sub">Pekerjaan dan roadmap</div></article>
+<article class="card stat" style="--glow:var(--blue)"><div class="stat-top">Open PRs <span class="icon">⇄</span></div><div class="value" id="prs">—</div><div class="sub">Perubahan menunggu review</div></article>
+<article class="card stat" style="--glow:var(--green)"><div class="stat-top">Upstream projects <span class="icon">◇</span></div><div class="value" id="projectsCount">—</div><div class="sub">Sumber ter-pin di katalog</div></article>
+</div>
+<div class="section-title"><h2>02 / Automation & delivery</h2><span id="workflowSummary">Mengambil workflow…</span></div>
+<div class="grid two">
+<section class="card"><div class="panel-head"><h3>Workflow activity</h3><small>20 run terbaru dari semua branch</small></div><div class="chart" id="chart"><div class="skeleton" style="width:100%"></div></div><div class="legend"><span><i></i> Berhasil / selesai</span><span><i style="background:var(--red)"></i> Gagal</span><span><i style="background:var(--yellow)"></i> Berjalan</span></div></section>
+<section class="card"><div class="panel-head"><h3>System health</h3><small>Status dihitung dari run terbaru</small></div><div class="health" id="health"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div><div class="meta">Keterangan: hijau = sukses, kuning = berjalan/menunggu, merah = gagal. Riwayat lama tetap disimpan oleh GitHub.</div></section>
+</div>
+<div class="grid two" style="margin-top:14px">
+<section class="card"><div class="panel-head"><h3>Latest workflow runs</h3><a class="muted" href="https://github.com/xyznemui/notion-archive/actions" target="_blank" rel="noreferrer">Lihat semua ↗</a></div><div class="run-list" id="runs"><div class="skeleton"></div></div></section>
+<section class="card"><div class="panel-head"><h3>Latest repository activity</h3><a class="muted" href="https://github.com/xyznemui/notion-archive/commits/main" target="_blank" rel="noreferrer">Commit history ↗</a></div><div class="activity-list" id="activity"><div class="skeleton"></div></div></section>
+</div>
+<div class="section-title"><h2>03 / Backlog & portfolio</h2><span>Issue roadmap dan 15 upstream sources</span></div>
+<div class="grid two">
+<section class="card"><div class="panel-head"><h3>Open issues & pull requests</h3><a class="muted" href="https://github.com/xyznemui/notion-archive/issues" target="_blank" rel="noreferrer">Issue tracker ↗</a></div><div class="issue-list" id="issueList"><div class="skeleton"></div></div></section>
+<section class="card"><div class="panel-head"><h3>Portfolio snapshot</h3><small>License dari manifest repositori</small></div><div id="portfolioSummary" class="health"></div><div class="meta">Submodule adalah sumber upstream yang dipin ke commit tertentu. Kartu ini tidak berarti semua proyek telah di-deploy atau terhubung ke runtime.</div></section>
+</div>
+<section class="card" style="margin-top:14px"><div class="panel-head"><h3>Open-source constellation</h3><a class="muted" href="https://github.com/xyznemui/notion-archive/tree/main/projects/opensource" target="_blank" rel="noreferrer">Buka katalog ↗</a></div><div class="grid project-grid" id="projectGrid"><div class="skeleton"></div></div></section>
+<div class="section-title"><h2>04 / Quick launch</h2><span>Jalur utama proyek</span></div>
+<div class="links">
+<a class="link-chip" href="../">Archive Portal ↗</a><a class="link-chip" href="../workspace.html">Interactive Workspace ↗</a><a class="link-chip" href="../showcase/">Ruang UI Lab ↗</a><a class="link-chip" href="../showcase/interactive-hub/">Interactive Hub ↗</a><a class="link-chip" href="../integrations/hub/">Integration Hub ↗</a><a class="link-chip" href="https://github.com/xyznemui/notion-archive/issues">Roadmap & Issues ↗</a><a class="link-chip" href="https://github.com/xyznemui/notion-archive/actions/workflows/daily-upstream-refresh.yml">Daily Refresh ↗</a><a class="link-chip" href="https://github.com/xyznemui/notion-archive/pulls">Pull Requests ↗</a>
+</div>
+<footer class="foot"><span>RUANG COMMAND CENTER · Notion Archive</span><span>Public GitHub data · No tokens stored · <span id="footerTime">—</span></span></footer>
+</main>
+<script>
+(()=> {
+const owner="xyznemui",repo="notion-archive",base="https://api.github.com/repos/"+owner+"/"+repo;
+const $=id=>document.getElementById(id);
+const fmt=n=>Number(n||0).toLocaleString("id-ID");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const date=s=>s?new Date(s).toLocaleString("id-ID",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"}):"—";
+const stateClass=s=>s==="success"?"success":(["failure","cancelled","timed_out","action_required"].includes(s)?"failure":(["in_progress","queued","waiting","requested"].includes(s)?"pending":"neutral"));
+const stateLabel=s=>({success:"Success",failure:"Failed",cancelled:"Cancelled",timed_out:"Timed out",in_progress:"Running",queued:"Queued",waiting:"Waiting",requested:"Requested",skipped:"Skipped",neutral:"Unknown"}[s]||s||"Unknown");
+async function get(path){const r=await fetch(base+path,{headers:{Accept:"application/vnd.github+json"}});if(!r.ok)throw new Error("GitHub API "+r.status+" pada "+path);return r.json()}
+function set(id,v){$(id).textContent=v}
+function renderChart(runs){
+const list=[...runs].reverse();const max=Math.max(1,...list.map(x=>x.run_number||1));
+$("chart").innerHTML=list.map((r,i)=>{const c=r.conclusion==="failure"||r.conclusion==="cancelled"?"var(--red)":r.status!=="completed"?"var(--yellow)":"var(--cyan)";const h=Math.max(4,Math.round(((r.run_number||i+1)/max)*100));return '<div class="bar-col" title="'+esc(r.name)+' · '+esc(r.conclusion||r.status)+'"><div class="bar" style="height:'+h+'%;background:linear-gradient(180deg,'+c+',var(--purple))"></div><label>#'+esc(r.run_number||i+1)+'</label></div>'}).join("")||'<p class="empty">Belum ada data run.</p>';
+}
+function renderRuns(runs){
+$("runs").innerHTML=runs.slice(0,7).map(r=>'<a class="run" href="'+esc(r.html_url)+'" target="_blank" rel="noreferrer"><div class="run-main"><div class="run-title">'+esc(r.name)+'</div><div class="run-meta">'+esc(r.head_branch)+' · '+date(r.created_at)+'</div></div><span class="badge '+stateClass(r.conclusion||r.status)+'">'+esc(stateLabel(r.conclusion||r.status))+'</span></a>').join("")||'<p class="empty">Belum ada workflow run.</p>';
+}
+function renderHealth(runs){
+const completed=runs.filter(r=>r.status==="completed"),failed=completed.filter(r=>["failure","cancelled","timed_out","action_required"].includes(r.conclusion)).length,success=completed.filter(r=>r.conclusion==="success").length,running=runs.length-completed.length;
+const rate=completed.length?Math.round(success/completed.length*100):0;
+$("workflowSummary").textContent=rate+"% success rate · "+runs.length+" run terakhir";
+const rows=[["Successful runs",success+" / "+completed.length,failed===0?"success":"neutral"],["Failure / cancelled",String(failed),failed?"failure":"success"],["In progress / queued",String(running),running?"pending":"success"],["Recent success rate",rate+"%",rate>=90?"success":rate>=70?"pending":"failure"]];
+$("health").innerHTML=rows.map(x=>'<div class="health-row"><span>'+x[0]+'</span><b class="badge '+x[2]+'">'+x[1]+'</b></div>').join("");
+}
+function renderActivity(items){
+$("activity").innerHTML=items.slice(0,7).map(c=>'<a class="activity" href="'+esc(c.html_url)+'" target="_blank" rel="noreferrer"><div class="activity-main"><div class="activity-title">'+esc(c.commit.message.split("\n")[0])+'</div><div class="activity-meta">'+esc(c.commit.author.name)+' · '+date(c.commit.author.date)+'</div></div><span class="badge neutral">'+esc(c.sha.slice(0,7))+'</span></a>').join("")||'<p class="empty">Belum ada commit.</p>';
+}
+function renderIssues(items){
+$("issueList").innerHTML=items.filter(x=>!x.pull_request).slice(0,7).map(i=>'<a class="issue" href="'+esc(i.html_url)+'" target="_blank" rel="noreferrer"><div class="activity-main"><div class="activity-title">#'+i.number+' · '+esc(i.title)+'</div><div class="activity-meta">'+esc(i.labels.map(l=>l.name).slice(0,3).join(" · ")||"Tanpa label")+'</div></div><span class="badge '+(i.state==="open"?"pending":"neutral")+'">'+esc(i.state)+'</span></a>').join("")||'<p class="empty">Tidak ada issue terbuka.</p>';
+}
+function renderPortfolio(manifest){
+const projects=manifest.projects||[],licenses={};for(const p of projects)licenses[p.license||"Unknown"]=(licenses[p.license||"Unknown"]||0)+1;
+$("projectsCount").textContent=fmt(projects.length);
+$("portfolioSummary").innerHTML='<div class="health-row"><span>Catalog schema</span><b class="badge success">v'+esc(manifest.schema_version)+'</b></div><div class="health-row"><span>Last generated</span><b>'+esc(manifest.generated_at||"—")+'</b></div><div class="health-row"><span>License families</span><b>'+Object.keys(licenses).length+'</b></div>'+Object.entries(licenses).map(([k,v])=>'<div class="health-row"><span>'+esc(k)+'</span><b>'+v+'</b></div>').join("");
+$("projectGrid").innerHTML=projects.map(p=>'<article class="project"><strong>'+esc(p.name)+'</strong><small>'+esc(p.category)+'</small><span class="license">'+esc(p.license)+'</span><small><a href="'+esc(p.url)+'" target="_blank" rel="noreferrer">Upstream ↗</a> · <span title="'+esc(p.pinned_commit)+'">'+esc((p.pinned_commit||"").slice(0,7))+'</span></small></article>').join("");
+}
+async function load(){
+$("updatedAt").textContent="Memperbarui…";
+try{
+const [r,prs,runs,commits,issues,manifest]=await Promise.all([
+get(""),get("/pulls?state=open&per_page=100"),get("/actions/runs?per_page=20"),get("/commits?per_page=8"),get("/issues?state=open&per_page=100"),fetch("https://raw.githubusercontent.com/"+owner+"/"+repo+"/main/projects/opensource/manifest.json").then(x=>{if(!x.ok)throw Error("Manifest "+x.status);return x.json()})
+]);
+set("stars",fmt(r.stargazers_count));set("forks",fmt(r.forks_count));set("watchers",fmt(r.subscribers_count));set("issues",fmt(issues.filter(i=>!i.pull_request).length));set("prs",fmt(prs.length));
+$("repoName").textContent=r.full_name+" · "+r.default_branch;
+renderChart(runs.workflow_runs||[]);renderHealth(runs.workflow_runs||[]);renderRuns(runs.workflow_runs||[]);renderActivity(commits);renderIssues(issues);renderPortfolio(manifest);
+$("updatedAt").textContent="Updated "+new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+$("footerTime").textContent="Last refresh "+new Date().toLocaleString("id-ID");
+}catch(e){$("updatedAt").textContent="Sebagian data gagal";$("updatedAt").classList.add("error");$("health").innerHTML='<p class="error">'+esc(e.message)+'</p><p class="muted">GitHub API mungkin membatasi permintaan sementara. Coba refresh lagi.</p>';}
+}
+$("refresh").addEventListener("click",load);
+$("theme").addEventListener("click",()=>{const root=document.documentElement;root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";localStorage.setItem("ruang-dashboard-theme",root.dataset.theme)});
+try{const saved=localStorage.getItem("ruang-dashboard-theme");if(saved)document.documentElement.dataset.theme=saved}catch{}
+load();setInterval(load,300000);
+})();
+</script>
+</body></html>
