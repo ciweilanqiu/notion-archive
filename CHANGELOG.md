@@ -4,6 +4,8 @@ All notable changes to this repository are documented here. Release automation m
 
 ## [Unreleased]
 
+- Added a CI-validated integration privacy review gate covering data minimization, trust boundaries, provider approvals, failure cases, verification evidence, and rollback.
+
 - Added a security and recovery operations guide covering dependency triage, secret handling, integration privacy, and restore exercises.
 - Improved integration hub keyboard access, accessible status announcements, and remote probe URL validation.
 - Added a live repository status terminal and expanded feature navigation.
