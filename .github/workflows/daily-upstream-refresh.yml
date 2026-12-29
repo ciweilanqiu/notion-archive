@@ -1,0 +1,82 @@
+name: Daily Upstream Refresh
+
+on:
+  schedule:
+    # 18:00 WIB (UTC+7) = 11:00 UTC
+    - cron: "0 11 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: daily-upstream-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository and upstream submodules
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          submodules: recursive
+
+      - name: Refresh upstream submodule pins
+        shell: bash
+        run: |
+          set -euo pipefail
+          git submodule sync --recursive
+          git submodule update --init --remote --recursive
+
+      - name: Refresh catalog commit pins
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          import fs from "node:fs";
+          import { execFileSync } from "node:child_process";
+
+          const path = "projects/opensource/manifest.json";
+          const manifest = JSON.parse(fs.readFileSync(path, "utf8"));
+          for (const project of manifest.projects) {
+            const sha = execFileSync("git", ["-C", project.submodule_path, "rev-parse", "HEAD"], {
+              encoding: "utf8"
+            }).trim();
+            if (!/^[0-9a-f]{40}$/.test(sha)) {
+              throw new Error(`Invalid upstream commit for ${project.repository}: ${sha}`);
+            }
+            project.pinned_commit = sha;
+          }
+          manifest.generated_at = new Date().toISOString().slice(0, 10);
+          fs.writeFileSync(path, JSON.stringify(manifest, null, 2) + "\n");
+          NODE
+
+      - name: Validate refreshed upstream catalog
+        run: |
+          node scripts/check-upstream-catalog.mjs
+          node --check site/build-index.mjs
+          node site/validate.mjs
+          node site/validate-workspace.mjs
+          node showcase/validate.mjs
+          node showcase/media-studio/validate.mjs
+          node --check showcase/interactive-hub/app.js
+          node showcase/interactive-hub/validate.mjs
+
+      - name: Create upstream update pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: automation/daily-upstream-refresh
+          delete-branch: true
+          commit-message: "chore(upstream): refresh pinned sources"
+          title: "chore(upstream): daily upstream refresh"
+          body: |
+            Automated daily refresh of the repository's upstream Git submodules.
+
+            This PR updates immutable submodule commit pins and the source catalog.
+            CI validation runs on this PR. Review upstream changelogs, license changes,
+            security advisories, breaking changes, and integration compatibility before merging.
+          draft: false
