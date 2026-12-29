@@ -49,6 +49,7 @@ This repository is a public documentation snapshot of selected Notion knowledge.
 | If you want to… | Start here |
 | --- | --- |
 | Browse, search, and bookmark the archive | [Ruang Archive Portal](https://xyznemui.github.io/notion-archive/) |
+| Configure and inspect open-source service endpoints | [Integration Hub](integrations/hub/README.md) |
 | Learn Cloudflare from beginner to maintainer | [Cloudflare Learning Hub](cloudflare/README.md) |
 | Understand Workers and Wrangler | [Workers fundamentals](cloudflare/workers-fundamentals.md) |
 | Learn Queues, retries, and idempotency | [Queues and event-driven design](cloudflare/queues-and-events.md) |
@@ -157,4 +158,4 @@ See [ROADMAP.md](ROADMAP.md) for the planned media editor, animation exports, tu
 
 ## Open-source ecosystem
 
-The archive now tracks [15 highly starred open-source projects](projects/opensource/README.md) as commit-pinned Git submodules, with a [machine-readable manifest](projects/opensource/manifest.json), license notes, and an [integration map](projects/opensource/INTEGRATION-MAP.md). Upstream sources are maintained by their original owners; these references do not imply that every service is deployed or connected to the archive runtime.
+The archive now tracks [15 highly starred open-source projects](projects/opensource/README.md) as commit-pinned Git submodules, with a [machine-readable manifest](projects/opensource/manifest.json), license notes, and an [integration map](projects/opensource/INTEGRATION-MAP.md). Use the new [Integration Hub](integrations/hub/) for safe local URL configuration and unauthenticated health probes where supported. Upstream sources are maintained by their original owners; these references do not imply that every service is deployed or connected to the archive runtime.
