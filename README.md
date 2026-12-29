@@ -11,6 +11,7 @@
 
 <p align="center">
   <a href="https://xyznemui.github.io/notion-archive/">Open Archive Portal</a> ·
+  <a href="https://xyznemui.github.io/notion-archive/workspace.html">Interactive Workspace</a> ·
   <a href="projects/README.md">Projects</a> ·
   <a href="cloudflare/README.md">Learn Cloudflare</a> ·
   <a href="media/README.md">Media Gallery</a> ·
@@ -26,9 +27,9 @@
 
 ## Ruang Archive Portal
 
-The [live archive portal](https://xyznemui.github.io/notion-archive/) is the front door to this repository. It provides a responsive knowledge dashboard with instant document search, category filters, local bookmarks, JSON bookmark export, dark/light themes, and a keyboard command palette. It runs entirely in the browser without an account, backend, analytics beacon, or third-party runtime dependency.
+The [live archive portal](https://xyznemui.github.io/notion-archive/) is the front door to this repository. It provides a responsive knowledge dashboard with instant document search, category filters, local bookmarks, JSON bookmark export, dark/light themes, and a keyboard command palette. It runs entirely in the browser without an account, backend, analytics beacon, or third-party runtime dependency. The [interactive workspace](https://xyznemui.github.io/notion-archive/workspace.html) adds generated full-text Markdown search, a document reader, a heading outline, reading progress, local notes, quote annotations, saved searches, checklists, Markdown import, JSON backup/restore, a reading goal, and a PWA/offline cache. Personal workspace data stays in the current browser and is not synced to the repository.
 
-Keyboard shortcuts: **Ctrl/⌘ + K** opens the command palette; **/** focuses archive search; **Esc** closes overlays.
+Keyboard shortcuts: **Ctrl/⌘ + K** opens the command palette; **/** focuses archive search; **Esc** closes overlays. See [the feature register](site/FEATURES.md) for shipped capabilities and clearly separated roadmap items, and [open-source inspiration and attribution](site/OPEN_SOURCE_INSPIRATION.md) for the projects reviewed.
 
 ## At a glance
 
