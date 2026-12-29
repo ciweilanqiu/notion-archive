@@ -1,4 +1,4 @@
-name: Publish Ruang UI Lab to GitHub Pages
+name: Publish Ruang Archive to GitHub Pages
 
 on:
   push:
@@ -27,6 +27,12 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Validate archive portal
+        run: node site/validate.mjs
+
+      - name: Validate UI Lab
+        run: node showcase/validate.mjs
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
