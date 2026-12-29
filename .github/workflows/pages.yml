@@ -8,6 +8,7 @@ on:
       - "site/**"
       - "assets/**"
       - "cloudflare/**"
+      - "integrations/hub/**"
       - "projects/**"
       - "docs/**"
       - "documents/**"
@@ -28,7 +29,7 @@ permissions:
 
 concurrency:
   group: github-pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -80,6 +81,8 @@ jobs:
           mkdir -p _site/showcase/media-studio
           cp -R showcase/media-studio/. _site/showcase/media-studio/
           cp -R assets _site/assets
+          mkdir -p _site/integrations/hub
+          cp -R integrations/hub/. _site/integrations/hub/
 
           cp README.md SOURCES.md CONTRIBUTING.md _site/
           for directory in cloudflare projects docs documents memories profile workspace media; do
