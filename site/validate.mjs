@@ -4,8 +4,8 @@ import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 
 const html = readFileSync(new URL("./index.html", import.meta.url), "utf8");
-const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)];
-if (scripts.length !== 1) throw new Error(`Expected one inline script; found ${scripts.length}`);
+const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
+if (scripts.length !== 1) throw new Error(\`Expected one inline script; found \${scripts.length}\`);
 const dir = mkdtempSync(join(tmpdir(), "ruang-archive-"));
 try {
   const file = join(dir, "archive.js");
@@ -26,6 +26,6 @@ const checks = [
   ["reduced motion", html.includes("prefers-reduced-motion")],
   ["accessible dialog", html.includes('role="dialog" aria-modal="true"')],
 ];
-for (const [name, ok] of checks) if (!ok) throw new Error(`Missing requirement: ${name}`);
-if (/<script\\s+src=/i.test(html) || /<link[^>]+href=["']https?:/i.test(html)) throw new Error("External runtime dependency detected");
-console.log(`Archive portal validation passed: ${checks.length} feature checks and inline JavaScript syntax.`);
+for (const [name, ok] of checks) if (!ok) throw new Error(\`Missing requirement: \${name}\`);
+if (/<script\s+src=/i.test(html) || /<link[^>]+href=["']https?:/i.test(html)) throw new Error("External runtime dependency detected");
+console.log(\`Archive portal validation passed: \${checks.length} feature checks and inline JavaScript syntax.\`);
