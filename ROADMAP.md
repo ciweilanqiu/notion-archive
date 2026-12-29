@@ -69,7 +69,6 @@ This roadmap records future work. Items below are proposals, not claims that fea
 - Games: test deterministic game logic, keyboard controls, touch controls, pause/resume, reduced-motion behavior and small-screen layouts.
 - Tutorials: label external sources, do not embed a video automatically, and support captions and transcripts when available.
 - OpenBSP: never share credentials with RUA or DEWAWIBU production; use a dedicated project, RLS review, minimum provider scopes, signed webhooks and synthetic data during tests.
-- Social channels: publishing and analytics remain gated by provider permissions, account eligibility and app-review approval.
 - Archive: do not publish private Notion pages, message contents, personal account identifiers or secrets.
 
 ## Knowledge Lab delivery — cloud workspace migration, 29 Dec 2026

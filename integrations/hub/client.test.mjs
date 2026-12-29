@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { getService } from "./registry.mjs";
 import { normalizeBaseUrl, probeService } from "./client.mjs";
+import { probeFailureFixtures } from "./fixtures/probe-failures.mjs";
 
 test("registry contains 15 unique upstream adapters", async () => {
   const { services } = await import("./registry.mjs");
@@ -60,6 +61,27 @@ test("probe sends unauthenticated GET, blocks redirects, and reports success", a
   assert.equal("Authorization" in observed.options.headers, false);
 });
 
+test("probe reports auth, rate-limit and upstream failures without retrying or reading bodies", async () => {
+  for (const fixture of probeFailureFixtures) {
+    let calls = 0;
+    const result = await probeService(getService("grafana"), "https://grafana.example", {
+      fetchImpl: async () => {
+        calls++;
+        return new Response(JSON.stringify({ token: "must-not-be-read", detail: "synthetic" }), {
+          status: fixture.status,
+          headers: { "content-type": "application/json" }
+        });
+      }
+    });
+    assert.equal(result.ok, false, fixture.name);
+    assert.equal(result.status, fixture.status, fixture.name);
+    assert.equal(result.message, fixture.message, fixture.name);
+    assert.equal(calls, 1, fixture.name);
+    assert.equal("body" in result, false, fixture.name);
+    assert.equal(JSON.stringify(result).includes("must-not-be-read"), false, fixture.name);
+  }
+});
+
 test("probe handles timeouts and non-probe integrations", async () => {
   const timed = await probeService(getService("ollama"), "https://ollama.example", {
     timeoutMs: 100,
@@ -112,10 +134,10 @@ test("probe timeout is bounded and invalid timeout values are rejected", async (
 });
 
 test("DNS rebinding is explicitly outside browser-side guarantees", async () => {
-  // The browser Fetch API does not expose DNS answers or permit pinning a resolved
-  // address. We therefore block IP literals/private suffixes and never claim that
-  // a hostname resolving to a private address is safe. A server-side probe must
-  // resolve, validate, pin, and revalidate the destination IP at connection time.
+  // Browser Fetch exposes neither DNS answers nor an API to pin a resolved IP.
+  // A browser-side probe cannot guarantee that a hostname won't rebind to a
+  // private destination. Production server probes must resolve, validate, pin
+  // and revalidate addresses at connection time.
   assert.throws(() => normalizeBaseUrl("https://10.0.0.7"), /IP-literal/);
   assert.equal(normalizeBaseUrl("https://public-service.example"), "https://public-service.example");
 });

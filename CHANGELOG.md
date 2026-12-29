@@ -9,6 +9,7 @@ All notable changes to this repository are documented here. Release automation m
 - Added a live repository status terminal and expanded feature navigation.
 - Added a server-side OpenBSP webhook reliability kit with raw-body signature verification, timestamp/replay checks, durable idempotency adapter contract, bounded retry delivery, sanitized logs, and synthetic tests.
 - Hardened browser-side Integration Hub probes against private IP literals, local hostnames, unsafe paths, redirects, browser credentials and unbounded timeouts; documented DNS-rebinding limits.
+- Added synthetic Integration Hub contract fixtures for unauthorized, forbidden, rate-limited, upstream-error and gateway-timeout responses; verify no body leakage or automatic retry.
 
 ## Release process
 
