@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "showcase/**"
+      - "dashboard/**"
       - "site/**"
       - "assets/**"
       - "cloudflare/**"
@@ -60,6 +61,7 @@ jobs:
           node --check showcase/interactive-hub/app.js
           node --check showcase/interactive-hub/validate.mjs
           node showcase/interactive-hub/validate.mjs
+          node dashboard/validate.mjs
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
@@ -81,6 +83,8 @@ jobs:
 
           cp showcase/index.html _site/showcase/index.html
           cp showcase/README.md _site/showcase/README.md
+          mkdir -p _site/dashboard
+          cp -R dashboard/. _site/dashboard/
           mkdir -p _site/showcase/media-studio
           cp -R showcase/media-studio/. _site/showcase/media-studio/
           mkdir -p _site/showcase/interactive-hub
@@ -102,6 +106,8 @@ jobs:
           test -s _site/data/documents.json
           test -s _site/sw.js
           test -s _site/manifest.webmanifest
+          test -s _site/dashboard/index.html
+          test -s _site/dashboard/validate.mjs
           test -s _site/showcase/index.html
           test -s _site/showcase/media-studio/index.html
           test -s _site/showcase/interactive-hub/index.html
