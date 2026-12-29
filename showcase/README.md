@@ -84,3 +84,12 @@ Workflow status: [Publish Ruang UI Lab to GitHub Pages](https://github.com/xyzne
 - [Technical guide](media-studio/README.md)
 
 The separate page adds looping video preview and GIF playback according to the source file metadata, local 512 × 512 PNG sticker maker, WebM loop export, Snake, Memory Match, Reaction Test and an on-demand tutorial player. Chosen media is processed in the browser and not uploaded. See its guide for browser-support limitations.
+
+
+## Interactive Hub — 42 browser tools and anime GIF gallery
+
+- **Live Interactive Hub:** https://xyznemui.github.io/notion-archive/showcase/interactive-hub/
+- **Source:** [interactive-hub/](interactive-hub/)
+- **Feature guide and attribution:** [Interactive Hub README](interactive-hub/README.md)
+
+The new standalone page adds 42 documented interactive features across six spaces: anime GIF discovery, productivity, developer utilities, design tools, creator studio, and arcade. The six anime GIFs are embedded from GIPHY and link to their original pages and creators; binaries are not copied into the repository. Local notes, favorites, conversions and image edits stay in the user's browser.
