@@ -50,8 +50,9 @@ main{padding:30px 0 70px}.hero{display:flex;justify-content:space-between;align-
 <section class="card"><div class="panel-head"><h3>Latest repository activity</h3><a class="muted" href="https://github.com/xyznemui/notion-archive/commits/main" target="_blank" rel="noreferrer">Commit history ↗</a></div><div class="activity-list" id="activity"><div class="skeleton"></div></div></section>
 </div>
 <div class="section-title"><h2>03 / Backlog & portfolio</h2><span>Issue roadmap dan 15 upstream sources</span></div>
-<div class="grid two">
-<section class="card"><div class="panel-head"><h3>Open issues & pull requests</h3><a class="muted" href="https://github.com/xyznemui/notion-archive/issues" target="_blank" rel="noreferrer">Issue tracker ↗</a></div><div class="issue-list" id="issueList"><div class="skeleton"></div></div></section>
+<div class="grid three">
+<section class="card"><div class="panel-head"><h3>Open issues</h3><a class="muted" href="https://github.com/xyznemui/notion-archive/issues" target="_blank" rel="noreferrer">Issue tracker ↗</a></div><div class="issue-list" id="issueList"><div class="skeleton"></div></div></section>
+<section class="card"><div class="panel-head"><h3>Open PR age</h3><a class="muted" href="https://github.com/xyznemui/notion-archive/pulls" target="_blank" rel="noreferrer">Review queue ↗</a></div><div class="issue-list" id="pullRequestList"><div class="skeleton"></div></div><div class="meta">Oldest first · stale threshold: 7 days · data from GitHub pull requests API.</div></section>
 <section class="card"><div class="panel-head"><h3>Portfolio snapshot</h3><small>License dari manifest repositori</small></div><div id="portfolioSummary" class="health"></div><div class="meta">Submodule adalah sumber upstream yang dipin ke commit tertentu. Kartu ini tidak berarti semua proyek telah di-deploy atau terhubung ke runtime.</div></section>
 </div>
 <section class="card" style="margin-top:14px"><div class="panel-head"><h3>Open-source constellation</h3><a class="muted" href="https://github.com/xyznemui/notion-archive/tree/main/projects/opensource" target="_blank" rel="noreferrer">Buka katalog ↗</a></div><div class="grid project-grid" id="projectGrid"><div class="skeleton"></div></div></section>
@@ -92,6 +93,17 @@ $("activity").innerHTML=items.slice(0,7).map(c=>'<a class="activity" href="'+esc
 function renderIssues(items){
 $("issueList").innerHTML=items.filter(x=>!x.pull_request).slice(0,7).map(i=>'<a class="issue" href="'+esc(i.html_url)+'" target="_blank" rel="noreferrer"><div class="activity-main"><div class="activity-title">#'+i.number+' · '+esc(i.title)+'</div><div class="activity-meta">'+esc(i.labels.map(l=>l.name).slice(0,3).join(" · ")||"Tanpa label")+'</div></div><span class="badge '+(i.state==="open"?"pending":"neutral")+'">'+esc(i.state)+'</span></a>').join("")||'<p class="empty">Tidak ada issue terbuka.</p>';
 }
+function renderPullRequests(items){
+const now=Date.now();
+const sorted=[...items].sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
+$("pullRequestList").innerHTML=sorted.slice(0,7).map(p=>{
+const days=Math.max(0,Math.floor((now-new Date(p.created_at).getTime())/86400000));
+const age=days===0?"Today":days+"d open";
+const status=p.draft?"Draft":days>=7?"Needs review":"Open";
+const tone=p.draft?"neutral":days>=7?"pending":"success";
+return '<a class="issue" href="'+esc(p.html_url)+'" target="_blank" rel="noreferrer"><div class="activity-main"><div class="activity-title">#'+p.number+' · '+esc(p.title)+'</div><div class="activity-meta">'+age+' · updated '+date(p.updated_at)+'</div></div><span class="badge '+tone+'">'+status+'</span></a>';
+}).join("")||'<p class="empty">Tidak ada pull request terbuka.</p>';
+}
 function renderPortfolio(manifest){
 const projects=manifest.projects||[],licenses={};for(const p of projects)licenses[p.license||"Unknown"]=(licenses[p.license||"Unknown"]||0)+1;
 $("projectsCount").textContent=fmt(projects.length);
@@ -106,7 +118,7 @@ get(""),get("/pulls?state=open&per_page=100"),get("/actions/runs?per_page=20"),g
 ]);
 set("stars",fmt(r.stargazers_count));set("forks",fmt(r.forks_count));set("watchers",fmt(r.subscribers_count));set("issues",fmt(issues.filter(i=>!i.pull_request).length));set("prs",fmt(prs.length));
 $("repoName").textContent=r.full_name+" · "+r.default_branch;
-renderChart(runs.workflow_runs||[]);renderHealth(runs.workflow_runs||[]);renderRuns(runs.workflow_runs||[]);renderActivity(commits);renderIssues(issues);renderPortfolio(manifest);
+renderChart(runs.workflow_runs||[]);renderHealth(runs.workflow_runs||[]);renderRuns(runs.workflow_runs||[]);renderActivity(commits);renderIssues(issues);renderPullRequests(prs);renderPortfolio(manifest);
 $("updatedAt").textContent="Updated "+new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
 $("footerTime").textContent="Last refresh "+new Date().toLocaleString("id-ID");
 }catch(e){$("updatedAt").textContent="Sebagian data gagal";$("updatedAt").classList.add("error");$("health").innerHTML='<p class="error">'+esc(e.message)+'</p><p class="muted">GitHub API mungkin membatasi permintaan sementara. Coba refresh lagi.</p>';}
