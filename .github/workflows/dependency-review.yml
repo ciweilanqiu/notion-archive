@@ -1,0 +1,29 @@
+name: Dependency Review
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  dependency-review:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check dependency graph availability
+        id: graph
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          status="$(gh api "repos/${GITHUB_REPOSITORY}" --jq '.security_and_analysis.dependency_graph.status // "disabled"' 2>/dev/null || echo disabled)"
+          if [ "$status" = "enabled" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Dependency review skipped because the repository dependency graph is not enabled or its status is not visible to this token."
+          fi
+      - uses: actions/checkout@v4
+        if: steps.graph.outputs.enabled == 'true'
+      - uses: actions/dependency-review-action@v4
+        if: steps.graph.outputs.enabled == 'true'
+        with:
+          comment-summary-in-pr: on-failure

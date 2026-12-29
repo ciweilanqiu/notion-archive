@@ -18,7 +18,7 @@ The repository includes twelve reusable custom agent profiles in `.github/agents
 | OpenBSP Sync | manual only | Prepare a PR for a newer upstream submodule revision |
 | GitHub Release | version tag push | Generate release notes and publish a release |
 
-All workflows use narrow permissions and explicit triggers. No scheduled workflow or auto-merge routine is created. Upstream OpenBSP updates require a human review of code, migrations, scopes and release notes.
+If Dependency Graph is disabled or its status is not visible to the workflow token, the hosted Dependency Review job records a notice and skips. The local manifest audit remains available without that GitHub feature.\n\nAll workflows use narrow permissions and explicit triggers. No scheduled workflow or auto-merge routine is created. Upstream OpenBSP updates require a human review of code, migrations, scopes and release notes.
 
 ## Maintenance rules
 
