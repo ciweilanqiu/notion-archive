@@ -53,9 +53,9 @@ This roadmap records future work. Items below are proposals, not claims that fea
 ## Phase D — Archive platform
 
 38. Semantic search with locally generated embeddings and explicit index rebuild.
-39. Knowledge graph, backlinks and related-document discovery.
-40. Document history and visual content comparison.
-41. Broken-link and stale-document dashboards.
+39. Knowledge graph and backlinks for imported Markdown — **implemented** in Knowledge Lab; repository-wide semantic indexing and AI-generated related-document discovery remain future work.
+40. Line-level text/Markdown comparison — **implemented** in Knowledge Lab; persistent document version history and visual revision timelines remain future work.
+41. Broken-link and stale-document audit for imported files — **implemented** in Knowledge Lab; scheduled repository-wide crawling and automatic remediation remain future work.
 42. Multi-language content workflow with review status and translation memory.
 43. Offline media downloads with opt-in pinning and storage management.
 44. Optional encrypted sync after threat modeling and security review.
@@ -71,6 +71,14 @@ This roadmap records future work. Items below are proposals, not claims that fea
 - OpenBSP: never share credentials with RUA or DEWAWIBU production; use a dedicated project, RLS review, minimum provider scopes, signed webhooks and synthetic data during tests.
 - Social channels: publishing and analytics remain gated by provider permissions, account eligibility and app-review approval.
 - Archive: do not publish private Notion pages, message contents, personal account identifiers or secrets.
+
+## Knowledge Lab delivery — 29 Dec 2026
+
+- Added Knowledge Graph Explorer for local Markdown and wiki links, including inbound and outbound relationship inspection.
+- Added Document Diff Studio with a bounded longest-common-subsequence line diff.
+- Added Staleness Radar for update-age bands, unresolved internal links, and orphan-document hints.
+- These tools operate only on files explicitly imported into the current browser tab. There is no upload, backend index, account sync, or automatic retention.
+- The three implementations cover the local-file portions of roadmap items 39–41; broader semantic search, persistent version history, and repository-wide crawling remain out of scope.
 
 ## Definition of done
 

@@ -54,7 +54,7 @@ jobs:
           node --check site/sw.js
           node -e 'JSON.parse(require("node:fs").readFileSync("site/manifest.webmanifest", "utf8"))'
 
-      - name: Validate UI Lab, Media Studio, and Interactive Hub
+      - name: Validate UI Lab, Media Studio, Interactive Hub, and Knowledge Lab
         run: |
           node showcase/validate.mjs
           node showcase/media-studio/validate.mjs
@@ -62,6 +62,10 @@ jobs:
           node --check showcase/interactive-hub/live-motion.js
           node --check showcase/interactive-hub/validate.mjs
           node showcase/interactive-hub/validate.mjs
+          node --check showcase/knowledge-lab/engine.mjs
+          node --check showcase/knowledge-lab/app.js
+          node --check showcase/knowledge-lab/validate.mjs
+          node showcase/knowledge-lab/validate.mjs
           node dashboard/validate.mjs
 
       - name: Configure GitHub Pages
@@ -90,6 +94,8 @@ jobs:
           cp -R showcase/media-studio/. _site/showcase/media-studio/
           mkdir -p _site/showcase/interactive-hub
           cp -R showcase/interactive-hub/. _site/showcase/interactive-hub/
+          mkdir -p _site/showcase/knowledge-lab
+          cp -R showcase/knowledge-lab/. _site/showcase/knowledge-lab/
           cp -R assets _site/assets
           mkdir -p _site/integrations/hub
           cp -R integrations/hub/. _site/integrations/hub/
@@ -114,6 +120,9 @@ jobs:
           test -s _site/showcase/interactive-hub/index.html
           test -s _site/showcase/interactive-hub/app.js
           test -s _site/showcase/interactive-hub/styles.css
+          test -s _site/showcase/knowledge-lab/index.html
+          test -s _site/showcase/knowledge-lab/app.js
+          test -s _site/showcase/knowledge-lab/styles.css
 
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v3

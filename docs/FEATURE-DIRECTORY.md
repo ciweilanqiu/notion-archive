@@ -30,6 +30,7 @@
 | Agent profiles | 12 profil peran untuk dokumentasi, arsitektur, QA, keamanan, media, integrasi, dan operasi. | [Agent profiles](../.github/agents/README.md) |
 | Workspace exports | Catatan struktur database dan halaman Notion yang diekspor sesuai cakupan arsip. | [Workspace index](../workspace/README.md) |
 | Source archive | Ekspor sumber Notion asli; bukan halaman ringkasan yang dikurasi. | [Archive index](../archive/README.md) |
+| Ruang Knowledge Lab | Peta relasi dokumen dan backlink, perbandingan versi teks/Markdown, serta audit usia dokumen, tautan internal rusak, dan orphan. | Aktif · browser-only | [Knowledge Lab](https://xyznemui.github.io/notion-archive/showcase/knowledge-lab/) |
 
 ## 4. Otomasi dan pemeliharaan
 
@@ -54,7 +55,7 @@
 1. Mulai dari [Archive Portal](https://xyznemui.github.io/notion-archive/) untuk mencari dan membaca dokumen.
 2. Gunakan [Command Center](https://xyznemui.github.io/notion-archive/dashboard/) untuk memantau kondisi repositori dan otomasi.
 3. Gunakan [Interactive Workspace](https://xyznemui.github.io/notion-archive/workspace.html) untuk membaca, mencatat, dan menyimpan progres secara lokal.
-4. Buka [UI Lab](https://xyznemui.github.io/notion-archive/showcase/), [Media Studio](https://xyznemui.github.io/notion-archive/showcase/media-studio/), atau [Interactive Hub](https://xyznemui.github.io/notion-archive/showcase/interactive-hub/) untuk fitur kreatif dan interaktif.
+4. Buka [UI Lab](https://xyznemui.github.io/notion-archive/showcase/), [Media Studio](https://xyznemui.github.io/notion-archive/showcase/media-studio/), [Interactive Hub](https://xyznemui.github.io/notion-archive/showcase/interactive-hub/), atau [Knowledge Lab](https://xyznemui.github.io/notion-archive/showcase/knowledge-lab/) untuk alat kreatif dan pengelolaan pengetahuan.
 5. Pilih [Project Index](../projects/README.md), [Cloudflare Learning Hub](../cloudflare/README.md), atau [Integration Index](../integrations/README.md) untuk pekerjaan teknis.
 
 ## 7. Prinsip organisasi

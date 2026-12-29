@@ -38,6 +38,12 @@ jobs:
             node --check showcase/interactive-hub/validate.mjs
             node showcase/interactive-hub/validate.mjs
           fi
+      - name: Validate Knowledge Lab
+        run: |
+          node --check showcase/knowledge-lab/engine.mjs
+          node --check showcase/knowledge-lab/app.js
+          node --check showcase/knowledge-lab/validate.mjs
+          node showcase/knowledge-lab/validate.mjs
       - name: Test integration hub adapters
         run: node --test integrations/hub/client.test.mjs
       - name: Check integration hub modules

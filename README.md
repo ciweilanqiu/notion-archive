@@ -26,6 +26,7 @@
   <a href="media/README.md">Media Gallery</a> ·
   <a href="https://xyznemui.github.io/notion-archive/showcase/">UI Lab</a> ·
   <a href="showcase/interactive-hub/README.md">Interactive Hub</a> ·
+  <a href="showcase/knowledge-lab/README.md">Knowledge Lab</a> ·
   <a href="CONTRIBUTING.md">Contribute</a> ·
   <a href="LICENSE">License</a> ·
   <a href="docs/README.md">Documentation</a> ·
@@ -78,6 +79,7 @@ This repository is a public documentation snapshot of selected Notion knowledge.
 | Explore DEWAWIBU account, payments, and architecture | [DEWAWIBU project guides](projects/README.md) |
 | View ten animations from the X post | [ARTIFICIAL MESSIAH WAR gallery](media/README.md) |
 | Try 24 interactive UI features | [Ruang UI Lab](showcase/README.md) |
+| Map Markdown knowledge, compare documents, and audit stale links | [Ruang Knowledge Lab](showcase/knowledge-lab/README.md) |
 | Contribute a source-backed improvement | [Contributing guide](CONTRIBUTING.md) |
 | Find original Notion source records | [Source manifest](SOURCES.md) |
 
