@@ -2,7 +2,12 @@
 
 Public portal: https://xyznemui.github.io/notion-archive/  
 Interactive workspace: https://xyznemui.github.io/notion-archive/workspace.html  
-UI Lab: https://xyznemui.github.io/notion-archive/showcase/
+UI Lab: https://xyznemui.github.io/notion-archive/showcase/  
+Feature directory: https://xyznemui.github.io/notion-archive/docs/FEATURE-DIRECTORY.md
+
+## Navigation and organization
+
+Use the [Feature Directory](FEATURE-DIRECTORY.md) as the canonical map. The public experience is separated into a read-only Command Center, an archive search portal, a browser-local reading workspace, creative tools, project documentation, and integrations. This separation keeps the purpose and data boundary of each area clear.
 
 ## Portal
 
