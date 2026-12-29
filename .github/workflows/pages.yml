@@ -62,7 +62,7 @@ jobs:
           node --check showcase/interactive-hub/live-motion.js
           node --check showcase/interactive-hub/validate.mjs
           node showcase/interactive-hub/validate.mjs
-          node --check showcase/knowledge-lab/engine.mjs
+          node --check cloudflare/knowledge-lab-api/worker.js
           node --check showcase/knowledge-lab/app.js
           node --check showcase/knowledge-lab/validate.mjs
           node showcase/knowledge-lab/validate.mjs
