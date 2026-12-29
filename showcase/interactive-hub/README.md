@@ -99,3 +99,25 @@ The Profile & Presence tab adds editable local profile identity, handle and bio,
 - Embeds are allowlisted HTTPS previews. Providers may apply their own cookie, content, or autoplay restrictions.
 - Profile/avatar/banner, timezone choices, badges, favorites, logs, and settings stay in localStorage or browser object URLs. Avatar/banner file bytes are not uploaded or persisted after a page reload.
 - Badge labels are decorative and do not imply identity verification.
+
+
+| 43 | Editable profile identity | Display name, handle, bio and live profile card |
+| 44 | Avatar image preview | Local image preview with file-size guard |
+| 45 | Banner image preview | Local banner image preview |
+| 46 | Profile JSON export | Download profile settings |
+| 47 | Global timezone manager | Add IANA timezone, live clocks and favorite zones |
+| 48 | Activity status | Online, idle, DND and offline display states |
+| 49 | Always Idle | Pin the local presence preview to Idle |
+| 50 | Activity details | Playing/listening/watching/streaming/competing text |
+| 51 | RPC payload builder | Preview a rich-presence JSON object |
+| 52 | Play embeds | Allowlisted HTTPS YouTube, Vimeo, GIPHY, Spotify and SoundCloud |
+| 53 | Profile icon picker | Choose from built-in symbols |
+| 54 | Badge collection | Decorative profile badges |
+| 55 | Decor presets | Glow, minimal, glass and neon styles |
+| 56 | Theme patcher | Change accent CSS token and restore defaults |
+| 57 | Onboarding checklist | Persist setup progress locally |
+| 58 | General preferences | Compact preview and motion preference |
+| 59 | Bot command simulator | Local help, status, profile, time, badges and ping |
+| 60 | Live event log | Bounded 30-entry local activity log |
+| 61 | Profile favorites | Save profile presets in local browser storage |
+| 62 | Profile image tools | Local avatar/banner preview and profile export |
