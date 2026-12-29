@@ -13,19 +13,35 @@ test("registry contains 15 unique upstream adapters", async () => {
   }
 });
 
-test("normalizes safe HTTPS origins", () => {
+test("normalizes safe HTTPS origins and explicit localhost development URLs", () => {
   assert.equal(normalizeBaseUrl("https://example.com/"), "https://example.com");
   assert.equal(normalizeBaseUrl("http://localhost:3000/"), "http://localhost:3000");
+  assert.equal(normalizeBaseUrl("http://127.0.0.1:3000/"), "http://127.0.0.1:3000");
+  assert.equal(normalizeBaseUrl("http://[::1]:3000/"), "http://[::1]:3000");
 });
 
-test("rejects insecure remote URLs and embedded credentials", () => {
+test("rejects insecure remote URLs, credentials, and unsafe schemes", () => {
   assert.throws(() => normalizeBaseUrl("http://example.com"), /HTTPS/);
   assert.throws(() => normalizeBaseUrl("https://user:pass@example.com"), /credentials/);
   assert.throws(() => normalizeBaseUrl("https://example.com/?token=secret"), /query strings/);
   assert.throws(() => normalizeBaseUrl("javascript:alert(1)"), /HTTP\(S\)/);
 });
 
-test("probe sends unauthenticated GET and reports success", async () => {
+test("blocks IP literals and private-network host suffixes outside localhost", () => {
+  for (const url of [
+    "https://10.0.0.8",
+    "https://192.168.1.10",
+    "https://169.254.169.254",
+    "https://[fd00::1]",
+    "https://[fe80::1]",
+    "https://router.local",
+    "https://db.internal",
+    "https://service.home.arpa",
+    "https://printer.lan"
+  ]) assert.throws(() => normalizeBaseUrl(url), /IP-literal|Private and local/);
+});
+
+test("probe sends unauthenticated GET, blocks redirects, and reports success", async () => {
   const service = getService("grafana");
   let observed;
   const result = await probeService(service, "https://grafana.example", {
@@ -39,12 +55,14 @@ test("probe sends unauthenticated GET and reports success", async () => {
   assert.equal(observed.options.method, "GET");
   assert.equal(observed.options.credentials, "omit");
   assert.equal(observed.options.redirect, "error");
+  assert.equal(observed.options.referrerPolicy, "no-referrer");
+  assert.equal(observed.options.mode, "cors");
   assert.equal("Authorization" in observed.options.headers, false);
 });
 
 test("probe handles timeouts and non-probe integrations", async () => {
   const timed = await probeService(getService("ollama"), "https://ollama.example", {
-    timeoutMs: 1,
+    timeoutMs: 100,
     fetchImpl: (_url, { signal }) => new Promise((_resolve, reject) => {
       signal.addEventListener("abort", () => reject(Object.assign(new Error("aborted"), { name: "AbortError" })));
     })
@@ -54,26 +72,25 @@ test("probe handles timeouts and non-probe integrations", async () => {
   assert.equal(unsupported.status, "unsupported");
 });
 
-
 test("probe rejects a service endpoint that escapes its configured origin", async () => {
   const service = { ...getService("grafana"), probe: "https://attacker.example/collect" };
-  await assert.rejects(
-    () => probeService(service, "https://grafana.example"),
-    /same-origin absolute path/
-  );
+  await assert.rejects(() => probeService(service, "https://grafana.example"), /same-origin absolute path/);
 });
 
-test("probe rejects malformed and protocol-relative endpoints", async () => {
-  for (const probe of ["http://attacker.example/health", "//attacker.example/health"]) {
+test("probe rejects malformed, protocol-relative, and dot-segment paths", async () => {
+  for (const probe of [
+    "http://attacker.example/health",
+    "//attacker.example/health",
+    "/api/../admin",
+    "/api/%2e%2e/admin",
+    "/api/%2E%2E/admin"
+  ]) {
     const service = { ...getService("grafana"), probe };
-    await assert.rejects(
-      () => probeService(service, "https://grafana.example"),
-      /same-origin absolute path/
-    );
+    await assert.rejects(() => probeService(service, "https://grafana.example"), /same-origin absolute path|dot segments/);
   }
 });
 
-test("probe does not follow redirects and never sends browser credentials", async () => {
+test("probe does not follow redirects or send browser credentials", async () => {
   let observed;
   const result = await probeService(getService("grafana"), "https://grafana.example", {
     fetchImpl: async (_url, options) => {
@@ -86,4 +103,19 @@ test("probe does not follow redirects and never sends browser credentials", asyn
   assert.equal(observed.redirect, "error");
   assert.equal(observed.credentials, "omit");
   assert.equal(observed.cache, "no-store");
+});
+
+test("probe timeout is bounded and invalid timeout values are rejected", async () => {
+  for (const timeoutMs of [0, 99, 30001, 1.5, NaN]) {
+    await assert.rejects(() => probeService(getService("grafana"), "https://grafana.example", { timeoutMs }), /timeoutMs/);
+  }
+});
+
+test("DNS rebinding is explicitly outside browser-side guarantees", async () => {
+  // The browser Fetch API does not expose DNS answers or permit pinning a resolved
+  // address. We therefore block IP literals/private suffixes and never claim that
+  // a hostname resolving to a private address is safe. A server-side probe must
+  // resolve, validate, pin, and revalidate the destination IP at connection time.
+  assert.throws(() => normalizeBaseUrl("https://10.0.0.7"), /IP-literal/);
+  assert.equal(normalizeBaseUrl("https://public-service.example"), "https://public-service.example");
 });
