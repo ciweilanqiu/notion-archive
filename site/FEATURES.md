@@ -178,3 +178,11 @@ The following ideas are a roadmap. They must not be described as available until
 ## Release rule
 
 A roadmap entry moves to “Available now” only after implementation, local validation, GitHub Actions validation, and a short usage note. Features that need a backend, OAuth, personal-data sync, or third-party credentials require a separate architecture and privacy review.
+
+
+## Added on 2026-12-29
+
+156. OpenBSP API upstream source pinned as a Git submodule.
+157. Integration guide covering channels, API, MCP, CLI, agent and media capabilities.
+158. Dedicated deployment boundary and credential-isolation guidance for OpenBSP.
+159. Documented manual upstream synchronization and review process.

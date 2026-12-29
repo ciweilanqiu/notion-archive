@@ -139,3 +139,8 @@ Educational examples are intended for learning. Use synthetic data and isolated 
 <p align="center">
   <sub>Public documentation and learning archive · Snapshot: 2026-12-25</sub>
 </p>
+
+
+## OpenBSP API integration
+
+The full [OpenBSP API source](integrations/open-bsp-api) is pinned as a Git submodule, with an [integration and deployment guide](integrations/OPENBSP-API.md). It adds an independently deployable WhatsApp, Instagram, TikTok, agent/MCP and media-processing platform without merging its database or credentials into RUA, DEWAWIBU WEB, or the static archive.

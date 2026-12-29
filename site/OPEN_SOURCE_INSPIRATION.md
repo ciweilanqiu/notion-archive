@@ -1,8 +1,8 @@
 # Open-source inspiration and attribution
 
-This archive uses independently written code. No application source files, components, assets, or copied code were imported from the projects below. The repositories were reviewed for high-level product patterns and feature ideas only.
+This archive keeps its own static-site code independent. OpenBSP API is now included as a pinned Git submodule (not copied or modified in place); the other projects below remain design and feature-pattern references only.
 
-| Project | License metadata checked | Inspiration used | Reuse status |
+| Project | License metadata checked | Inspiration used | Reuse status |\n| [matiasbattocchia/open-bsp-api](https://github.com/matiasbattocchia/open-bsp-api) | Unlicense | WhatsApp/Instagram/TikTok business platform, MCP/agent integrations, multi-tenant API and media-processing capabilities. | Included unchanged as a pinned Git submodule at `integrations/open-bsp-api`; see [integration guide](../integrations/OPENBSP-API.md). |
 | --- | --- | --- | --- |
 | [docmd-io/docmd](https://github.com/docmd-io/docmd) | MIT | Documentation navigation, search-first discovery, generated knowledge formats, optional PWA/offline direction. | No source copied. |
 | [pablocaviglia-uy/md-viewer](https://github.com/pablocaviglia-uy/md-viewer) | MIT | Browser-only Markdown reading, local-first handling, offline-friendly experience. | No source copied. |
@@ -27,3 +27,12 @@ This archive uses independently written code. No application source files, compo
 - https://github.com/mishishi/knowledge-garden
 
 Review date: 2026-12-29.
+
+
+## OpenBSP source pin
+
+- Repository: https://github.com/matiasbattocchia/open-bsp-api
+- Pinned commit: `984702820f0a8b5bde175c3c16ea672326f32b7c`
+- Integration form: Git submodule, upstream source preserved unchanged.
+- License: Unlicense; retain upstream attribution and license file.
+- Review date: 2026-12-29.
