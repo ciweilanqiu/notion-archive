@@ -11,6 +11,7 @@
 
 <p align="center">
   <a href="https://xyznemui.github.io/notion-archive/dashboard/">Ruang Command Center</a> ·
+  <a href="docs/FEATURE-DIRECTORY.md">Feature Directory</a> ·
   <a href="https://xyznemui.github.io/notion-archive/">Open Archive Portal</a> ·
   <a href="https://xyznemui.github.io/notion-archive/workspace.html">Interactive Workspace</a> ·
   <a href="projects/README.md">Projects</a> ·
@@ -51,6 +52,7 @@ This repository is a public documentation snapshot of selected Notion knowledge.
 
 | If you want to… | Start here |
 | --- | --- |
+| Find all features and their current status | [Feature Directory](docs/FEATURE-DIRECTORY.md) |
 | Browse, search, and bookmark the archive | [Ruang Archive Portal](https://xyznemui.github.io/notion-archive/) |
 | Configure and inspect open-source service endpoints | [Integration Hub](integrations/hub/README.md) |
 | Learn Cloudflare from beginner to maintainer | [Cloudflare Learning Hub](cloudflare/README.md) |
