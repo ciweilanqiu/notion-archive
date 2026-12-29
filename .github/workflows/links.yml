@@ -15,5 +15,5 @@ jobs:
       - name: Check Markdown links
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --verbose --no-progress --accept 200,206,403,429 README.md integrations/README.md integrations/OPENBSP-API.md showcase/media-studio/README.md
+          args: --verbose --no-progress --accept 200,206,403,429 README.md integrations/README.md integrations/OPENBSP-API.md integrations/hub/README.md showcase/media-studio/README.md
           fail: true
