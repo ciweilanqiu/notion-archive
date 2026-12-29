@@ -21,8 +21,6 @@ test("sends authentication headers without exposing credentials in URL", async (
   assert.equal(result.data[0].id, "message-1");
   assert.equal(captured.options.headers.apikey, "public-test-key");
   assert.equal(captured.options.headers["api-key"], "secret-test-key");
-  assert.equal(captured.options.headers.apikey, "public-test-key");
-  assert.equal(captured.options.headers["api-key"], "secret-test-key");
   assert.equal(new URL(captured.url).searchParams.has("api-key"), false);
 });
 
