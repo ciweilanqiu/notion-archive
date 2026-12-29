@@ -70,6 +70,8 @@ Each project guide should distinguish:
 
 ## Security and recovery
 
+Use the [Integration Privacy Review Gate](INTEGRATION-PRIVACY-REVIEW.md) for every new or materially changed provider integration. CI validates that the review template retains its required sections and evidence checklist.
+
 Review the [Security and Recovery Operations guide](SECURITY-AND-RECOVERY.md) before adding integrations, changing dependencies, handling credentials, or documenting backup and restore procedures. It defines repository-level checks and explicitly separates documented procedures from controls that have not been verified in external production systems.
 
 ## Contributing and review
