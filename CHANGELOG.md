@@ -1,0 +1,18 @@
+# Changelog
+
+All notable changes to this repository are documented here. Release automation may also generate GitHub release notes from merged pull requests and commits; this file is the curated, human-readable summary.
+
+## [Unreleased]
+
+- Added a security and recovery operations guide covering dependency triage, secret handling, integration privacy, and restore exercises.
+- Improved integration hub keyboard access, accessible status announcements, and remote probe URL validation.
+- Added a live repository status terminal and expanded feature navigation.
+
+## Release process
+
+1. Add concise user-visible changes under `[Unreleased]` as they are merged.
+2. Group entries under optional `Added`, `Changed`, `Fixed`, `Security`, or `Removed` subheadings.
+3. Before tagging a release, move the relevant entries into a dated version heading and create a fresh `[Unreleased]` section.
+4. Verify the release tag points to the intended commit and inspect generated GitHub release notes before publication.
+
+Do not include secrets, private user data, internal incident details, or unverified deployment claims in release notes.
