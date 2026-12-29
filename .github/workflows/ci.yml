@@ -56,6 +56,10 @@ jobs:
             node --check integrations/examples/openbsp-client.mjs
             node --test integrations/examples/openbsp-client.test.mjs
           fi
+      - name: Test OpenBSP webhook reliability kit
+        run: |
+          node --check integrations/examples/webhook-guard.mjs
+          node --test integrations/examples/webhook-guard.test.mjs
       - name: Check JavaScript modules
         run: |
           node --check site/build-index.mjs
