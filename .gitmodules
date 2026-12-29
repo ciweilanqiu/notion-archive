@@ -1,3 +1,63 @@
 [submodule "integrations/open-bsp-api"]
 	path = integrations/open-bsp-api
 	url = https://github.com/matiasbattocchia/open-bsp-api.git
+
+[submodule "upstream/oss/ollama"]
+	path = upstream/oss/ollama
+	url = https://github.com/ollama/ollama.git
+
+[submodule "upstream/oss/dify"]
+	path = upstream/oss/dify
+	url = https://github.com/langgenius/dify.git
+
+[submodule "upstream/oss/immich"]
+	path = upstream/oss/immich
+	url = https://github.com/immich-app/immich.git
+
+[submodule "upstream/oss/supabase"]
+	path = upstream/oss/supabase
+	url = https://github.com/supabase/supabase.git
+
+[submodule "upstream/oss/excalidraw"]
+	path = upstream/oss/excalidraw
+	url = https://github.com/excalidraw/excalidraw.git
+
+[submodule "upstream/oss/fastapi"]
+	path = upstream/oss/fastapi
+	url = https://github.com/fastapi/fastapi.git
+
+[submodule "upstream/oss/playwright"]
+	path = upstream/oss/playwright
+	url = https://github.com/microsoft/playwright.git
+
+[submodule "upstream/oss/hoppscotch"]
+	path = upstream/oss/hoppscotch
+	url = https://github.com/Hoppscotch/hoppscotch.git
+
+[submodule "upstream/oss/appflowy"]
+	path = upstream/oss/appflowy
+	url = https://github.com/AppFlowy-IO/AppFlowy.git
+
+[submodule "upstream/oss/mermaid"]
+	path = upstream/oss/mermaid
+	url = https://github.com/mermaid-js/mermaid.git
+
+[submodule "upstream/oss/uptime-kuma"]
+	path = upstream/oss/uptime-kuma
+	url = https://github.com/louislam/uptime-kuma.git
+
+[submodule "upstream/oss/grafana"]
+	path = upstream/oss/grafana
+	url = https://github.com/grafana/grafana.git
+
+[submodule "upstream/oss/coolify"]
+	path = upstream/oss/coolify
+	url = https://github.com/coollabsio/coolify.git
+
+[submodule "upstream/oss/appwrite"]
+	path = upstream/oss/appwrite
+	url = https://github.com/appwrite/appwrite.git
+
+[submodule "upstream/oss/gitea"]
+	path = upstream/oss/gitea
+	url = https://github.com/go-gitea/gitea.git

@@ -154,3 +154,7 @@ Open the [Ruang Media Studio & Arcade](https://xyznemui.github.io/notion-archive
 ## Roadmap
 
 See [ROADMAP.md](ROADMAP.md) for the planned media editor, animation exports, tutorial library, arcade expansion, OpenBSP operations and future archive capabilities.
+
+## Open-source ecosystem
+
+The archive now tracks [15 highly starred open-source projects](projects/opensource/README.md) as commit-pinned Git submodules, with a [machine-readable manifest](projects/opensource/manifest.json), license notes, and an [integration map](projects/opensource/INTEGRATION-MAP.md). Upstream sources are maintained by their original owners; these references do not imply that every service is deployed or connected to the archive runtime.
