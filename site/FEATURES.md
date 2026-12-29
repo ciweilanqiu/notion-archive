@@ -205,3 +205,5 @@ A roadmap entry moves to “Available now” only after implementation, local va
 ## Roadmap extension
 
 Future media, games, tutorials, OpenBSP operations and archive enhancements are documented in [ROADMAP.md](../ROADMAP.md). These are planned capabilities, not shipped features.
+
+170. Video-to-GIF export with up to 50 frames, transparency and infinite-loop metadata.
