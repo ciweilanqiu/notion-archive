@@ -5,7 +5,6 @@ on:
 permissions:
   contents: read
   pull-requests: write
-  administration: read
 jobs:
   dependency-review:
     runs-on: ubuntu-latest
@@ -13,9 +12,9 @@ jobs:
       - name: Check dependency graph availability
         id: graph
         env:
-          GH_TOKEN: \${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          status="$(gh api "repos/\${GITHUB_REPOSITORY}" --jq '.security_and_analysis.dependency_graph.status // "disabled"' 2>/dev/null || echo disabled)"
+          status="$(gh api "repos/${GITHUB_REPOSITORY}" --jq '.security_and_analysis.dependency_graph.status // "disabled"' 2>/dev/null || echo disabled)"
           if [ "$status" = "enabled" ]; then
             echo "enabled=true" >> "$GITHUB_OUTPUT"
           else
