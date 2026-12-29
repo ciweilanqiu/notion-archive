@@ -46,6 +46,8 @@ jobs:
           node --check showcase/knowledge-lab/app.js
           node --check showcase/knowledge-lab/validate.mjs
           node showcase/knowledge-lab/validate.mjs
+      - name: Validate integration privacy review gate
+        run: node scripts/validate-integration-privacy-review.mjs
       - name: Test integration hub adapters
         run: node --test integrations/hub/client.test.mjs
       - name: Check integration hub modules
