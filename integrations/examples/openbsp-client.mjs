@@ -12,6 +12,7 @@ export function createOpenBspClient({ baseUrl, publishableKey, apiKey, fetchImpl
   async function request(path, { method = "GET", body, headers = {}, signal } = {}) {
     if (typeof path !== "string" || (!path.startsWith("/rest/v1/") && !path.startsWith("/functions/v1/"))) throw new TypeError("Only OpenBSP REST v1 and Edge Function v1 paths are allowed.");
     const url = new URL(path, base);
+    if (!url.pathname.startsWith("/rest/v1/") && !url.pathname.startsWith("/functions/v1/")) throw new TypeError("Resolved path escaped the OpenBSP API namespace.");
     if (url.origin !== base.origin) throw new TypeError("Cross-origin OpenBSP requests are not allowed.");
     const response = await fetchImpl(url, { method, signal, headers: {
       apikey: publishableKey, "api-key": apiKey, accept: "application/json",
