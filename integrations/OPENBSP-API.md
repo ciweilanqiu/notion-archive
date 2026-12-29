@@ -43,6 +43,10 @@ Open `integrations/open-bsp-api/README.md` and follow its upstream self-host dep
 8. Configure webhooks with signature verification, delivery idempotency, retry handling and least-privilege scopes.
 9. Test inbound events, outbound messages, templates, media, account disconnection, rate limits and access isolation before production use.
 
+## Runnable integration examples
+
+See [integrations/examples](examples/README.md) for a dependency-light JavaScript client, automated tests, and a Deno Standard Webhooks verification handler. These examples are server-side only and use synthetic IDs. The webhook sample verifies signatures only and does not route inbound/outbound messages. They do not provision Supabase or connect social accounts.
+
 ## Safe integration with RUA
 
 Treat OpenBSP as an independent channel platform, not as a drop-in replacement for the existing `rua-wa-webhook` Cloudflare Worker. Do not point the production WhatsApp callback at a new service, share RUA secrets, or send duplicate replies unless a separately reviewed migration plan explicitly covers cutover, webhook ownership, idempotency and rollback.
