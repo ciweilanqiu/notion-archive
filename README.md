@@ -10,6 +10,7 @@
 </p>
 
 <p align="center">
+  <a href="https://xyznemui.github.io/notion-archive/dashboard/">Ruang Command Center</a> ·
   <a href="https://xyznemui.github.io/notion-archive/">Open Archive Portal</a> ·
   <a href="https://xyznemui.github.io/notion-archive/workspace.html">Interactive Workspace</a> ·
   <a href="projects/README.md">Projects</a> ·
@@ -26,7 +27,7 @@
 
 ---
 
-## Ruang Archive Portal
+## Ruang Command Center\n\nThe [Ruang Command Center](https://xyznemui.github.io/notion-archive/dashboard/) is a colorful live dashboard for repository health, GitHub Actions runs, deployment activity, issues, pull requests, and the 15-project upstream catalog. It reads public GitHub data directly, refreshes every five minutes, and stores no GitHub token.\n\n## Ruang Archive Portal
 
 The [live archive portal](https://xyznemui.github.io/notion-archive/) is the front door to this repository. It provides a responsive knowledge dashboard with instant document search, category filters, local bookmarks, JSON bookmark export, dark/light themes, and a keyboard command palette. It runs entirely in the browser without an account, backend, analytics beacon, or third-party runtime dependency. The [interactive workspace](https://xyznemui.github.io/notion-archive/workspace.html) adds generated full-text Markdown search, a document reader, a heading outline, reading progress, local notes, quote annotations, saved searches, checklists, Markdown import, JSON backup/restore, a reading goal, and a PWA/offline cache. Personal workspace data stays in the current browser and is not synced to the repository.
 
