@@ -28,22 +28,22 @@ main{padding:30px 0 70px}.hero{display:flex;justify-content:space-between;align-
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="../"><span class="logo">R</span><span>RUANG <small>COMMAND CENTER</small></span></a><div class="navright"><span class="status-live"><i class="dot"></i> Live data</span><span class="pill" id="updatedAt">Menghubungkan…</span><button class="btn" id="refresh">↻ Refresh</button><button class="btn" id="theme">◐ Tema</button></div></div></header>
+<header><div class="wrap nav"><a class="brand" href="../"><span class="logo">R</span><span>RUANG <small>COMMAND CENTER</small></span></a><div class="navright"><span class="status-live"><i class="dot" aria-hidden="true"></i> Live data</span><span class="pill" id="updatedAt" role="status" aria-live="polite">Menghubungkan…</span><button class="btn" id="refresh">↻ Refresh</button><button class="btn" id="theme">◐ Tema</button></div></div></header>
 <main class="wrap">
 <section class="hero"><div><div class="eyebrow">Repository intelligence · real-time overview</div><h1>One archive.<br><span class="grad">Full visibility.</span></h1><p>Pusat kendali Notion Archive: pantau kesehatan repositori, aktivitas CI/CD, deployment, backlog, dan ekosistem open-source dalam satu layar.</p><div class="meta">Sumber data: GitHub REST API publik · <span id="repoName">xyznemui/notion-archive</span> · Tidak memerlukan token atau login.</div></div><div class="hero-actions"><a class="btn primary" href="https://xyznemui.github.io/notion-archive/docs/FEATURE-DIRECTORY.md" target="_blank" rel="noreferrer">Feature directory ↗</a><a class="btn" href="https://github.com/xyznemui/notion-archive" target="_blank" rel="noreferrer">Repository ↗</a><a class="btn" href="https://github.com/xyznemui/notion-archive/actions" target="_blank" rel="noreferrer">Actions ↗</a></div></section>
 <div class="section-title"><h2>01 / Repository pulse</h2><span>Data repositori aktual, bukan angka contoh</span></div>
 <div class="grid stats">
-<article class="card stat" style="--glow:var(--purple)"><div class="stat-top">Stars <span class="icon">★</span></div><div class="value" id="stars">—</div><div class="sub">Apresiasi komunitas</div></article>
-<article class="card stat" style="--glow:var(--cyan)"><div class="stat-top">Forks <span class="icon">⑂</span></div><div class="value" id="forks">—</div><div class="sub">Salinan komunitas</div></article>
-<article class="card stat" style="--glow:var(--pink)"><div class="stat-top">Watchers <span class="icon">◉</span></div><div class="value" id="watchers">—</div><div class="sub">Pengamat repositori</div></article>
-<article class="card stat" style="--glow:var(--yellow)"><div class="stat-top">Open issues <span class="icon">◎</span></div><div class="value" id="issues">—</div><div class="sub">Pekerjaan dan roadmap</div></article>
-<article class="card stat" style="--glow:var(--blue)"><div class="stat-top">Open PRs <span class="icon">⇄</span></div><div class="value" id="prs">—</div><div class="sub">Perubahan menunggu review</div></article>
-<article class="card stat" style="--glow:var(--green)"><div class="stat-top">Upstream projects <span class="icon">◇</span></div><div class="value" id="projectsCount">—</div><div class="sub">Sumber ter-pin di katalog</div></article>
+<article class="card stat" style="--glow:var(--purple)"><div class="stat-top">Stars <span class="icon" aria-hidden="true">★</span></div><div class="value" id="stars">—</div><div class="sub">Apresiasi komunitas</div></article>
+<article class="card stat" style="--glow:var(--cyan)"><div class="stat-top">Forks <span class="icon" aria-hidden="true">⑂</span></div><div class="value" id="forks">—</div><div class="sub">Salinan komunitas</div></article>
+<article class="card stat" style="--glow:var(--pink)"><div class="stat-top">Watchers <span class="icon" aria-hidden="true">◉</span></div><div class="value" id="watchers">—</div><div class="sub">Pengamat repositori</div></article>
+<article class="card stat" style="--glow:var(--yellow)"><div class="stat-top">Open issues <span class="icon" aria-hidden="true">◎</span></div><div class="value" id="issues">—</div><div class="sub">Pekerjaan dan roadmap</div></article>
+<article class="card stat" style="--glow:var(--blue)"><div class="stat-top">Open PRs <span class="icon" aria-hidden="true">⇄</span></div><div class="value" id="prs">—</div><div class="sub">Perubahan menunggu review</div></article>
+<article class="card stat" style="--glow:var(--green)"><div class="stat-top">Upstream projects <span class="icon" aria-hidden="true">◇</span></div><div class="value" id="projectsCount">—</div><div class="sub">Sumber ter-pin di katalog</div></article>
 </div>
-<div class="section-title"><h2>02 / Automation & delivery</h2><span id="workflowSummary">Mengambil workflow…</span></div>
+<div class="section-title"><h2>02 / Automation & delivery</h2><span id="workflowSummary" role="status" aria-live="polite">Mengambil workflow…</span></div>
 <div class="grid two">
 <section class="card"><div class="panel-head"><h3>Workflow activity</h3><small>20 run terbaru dari semua branch</small></div><div class="chart" id="chart"><div class="skeleton" style="width:100%"></div></div><div class="legend"><span><i></i> Berhasil / selesai</span><span><i style="background:var(--red)"></i> Gagal</span><span><i style="background:var(--yellow)"></i> Berjalan</span></div></section>
-<section class="card"><div class="panel-head"><h3>System health</h3><small>Status dihitung dari run terbaru</small></div><div class="health" id="health"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div><div class="meta">Keterangan: hijau = sukses, kuning = berjalan/menunggu, merah = gagal. Riwayat lama tetap disimpan oleh GitHub.</div></section>
+<section class="card"><div class="panel-head"><h3>System health</h3><small>Status dihitung dari run terbaru</small></div><div class="health" id="health" role="status" aria-live="polite" aria-label="System health results"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div><div class="meta">Keterangan: hijau = sukses, kuning = berjalan/menunggu, merah = gagal. Riwayat lama tetap disimpan oleh GitHub.</div></section>
 </div>
 <div class="grid two" style="margin-top:14px">
 <section class="card"><div class="panel-head"><h3>Latest workflow runs</h3><a class="muted" href="https://github.com/xyznemui/notion-archive/actions" target="_blank" rel="noreferrer">Lihat semua ↗</a></div><div class="run-list" id="runs"><div class="skeleton"></div></div></section>
@@ -84,7 +84,8 @@ const completed=runs.filter(r=>r.status==="completed"),failed=completed.filter(r
 const rate=completed.length?Math.round(success/completed.length*100):0;
 $("workflowSummary").textContent=rate+"% success rate · "+runs.length+" run terakhir";
 const rows=[["Successful runs",success+" / "+completed.length,failed===0?"success":"neutral"],["Failure / cancelled",String(failed),failed?"failure":"success"],["In progress / queued",String(running),running?"pending":"success"],["Recent success rate",rate+"%",rate>=90?"success":rate>=70?"pending":"failure"]];
-$("health").innerHTML=rows.map(x=>'<div class="health-row"><span>'+x[0]+'</span><b class="badge '+x[2]+'">'+x[1]+'</b></div>').join("");
+const stateName={success:"success",failure:"failed",pending:"running",neutral:"neutral"};
+$("health").innerHTML=rows.map(x=>'<div class="health-row"><span>'+x[0]+'</span><b class="badge '+x[2]+'" aria-label="'+esc(x[0])+': '+esc(x[1])+' ('+(stateName[x[2]]||x[2])+')">'+x[1]+'</b></div>').join("");
 }
 function renderActivity(items){
 $("activity").innerHTML=items.slice(0,7).map(c=>'<a class="activity" href="'+esc(c.html_url)+'" target="_blank" rel="noreferrer"><div class="activity-main"><div class="activity-title">'+esc(c.commit.message.split("\n")[0])+'</div><div class="activity-meta">'+esc(c.commit.author.name)+' · '+date(c.commit.author.date)+'</div></div><span class="badge neutral">'+esc(c.sha.slice(0,7))+'</span></a>').join("")||'<p class="empty">Belum ada commit.</p>';
