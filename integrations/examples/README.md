@@ -39,3 +39,7 @@ deno-webhook.ts verifies the raw request body using Standard Webhooks before acc
 - Test with synthetic contacts before connecting real social accounts.
 
 See the main integration guide at ../OPENBSP-API.md and upstream README at https://github.com/matiasbattocchia/open-bsp-api/blob/main/README.md.
+
+## Scope note
+
+This is a small server-side reference client for message reads and writes, not a replacement for the full OpenBSP API or its MCP server. Confirm request and response fields against the pinned upstream schema before adding other operations.
