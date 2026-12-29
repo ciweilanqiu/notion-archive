@@ -200,3 +200,8 @@ A roadmap entry moves to “Available now” only after implementation, local va
 167. On-demand tutorial player for direct video URLs and YouTube.
 168. Written walkthroughs for media editing and arcade controls.
 169. Automated media-studio validation and game-engine tests.
+
+
+## Roadmap extension
+
+Future media, games, tutorials, OpenBSP operations and archive enhancements are documented in [ROADMAP.md](../ROADMAP.md). These are planned capabilities, not shipped features.
