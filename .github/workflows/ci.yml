@@ -1,0 +1,38 @@
+name: Archive CI
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: archive-ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate archive pages
+        run: |
+          node site/validate.mjs
+          node site/validate-workspace.mjs
+          node showcase/validate.mjs
+      - name: Validate Media Studio when present
+        run: |
+          if [ -f showcase/media-studio/validate.mjs ]; then
+            node showcase/media-studio/validate.mjs
+          fi
+      - name: Check JavaScript modules
+        run: |
+          node --check site/build-index.mjs
+          node --check site/validate-index.mjs
+          node --check site/validate-workspace.mjs
+      - name: Verify JSON and Web App Manifest
+        run: |
+          node -e 'JSON.parse(require("node:fs").readFileSync("site/manifest.webmanifest", "utf8"))'

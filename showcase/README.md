@@ -80,7 +80,7 @@ Workflow status: [Publish Ruang UI Lab to GitHub Pages](https://github.com/xyzne
 
 ## Media Studio and Game Arcade
 
-- Live: https://xyznemui.github.io/notion-archive/showcase/media-studio/
+- **Live Media Studio:** https://xyznemui.github.io/notion-archive/showcase/media-studio/
 - [Technical guide](media-studio/README.md)
 
-Includes endlessly looping GIF/video preview, local 512×512 sticker output, WebM loop export, Snake, Memory Match, Reaction Test, and an on-demand video tutorial player. Local files are never uploaded.
+The separate page adds a continuously looping GIF/video preview, local 512 × 512 PNG sticker maker, WebM loop export, Snake, Memory Match, Reaction Test and an on-demand tutorial player. Chosen media is processed in the browser and not uploaded. See its guide for browser-support limitations.
