@@ -73,6 +73,7 @@ export class WebhookDeliveryError extends Error {
 
 export async function deliverWithRetry(url, init = {}, {
   fetchImpl = globalThis.fetch,
+  allowedHosts = [],
   maxAttempts = 3,
   timeoutMs = 8000,
   baseDelayMs = 250,
@@ -80,12 +81,14 @@ export async function deliverWithRetry(url, init = {}, {
   sleep = ms => new Promise(resolve => setTimeout(resolve, ms)),
 } = {}) {
   if (typeof fetchImpl !== "function") throw new TypeError("A Fetch-compatible function is required.");
+  if (!Array.isArray(allowedHosts) || allowedHosts.length === 0 || allowedHosts.some(host => typeof host !== "string" || !/^[a-z0-9.-]+$/i.test(host))) throw new TypeError("An exact allowedHosts list is required for server-side delivery.");
   if (!Number.isInteger(maxAttempts) || maxAttempts < 1 || maxAttempts > 5) throw new RangeError("maxAttempts must be between 1 and 5.");
   if (!Number.isInteger(timeoutMs) || timeoutMs < 100 || timeoutMs > 30000) throw new RangeError("timeoutMs must be between 100 and 30000.");
   if (!Number.isInteger(baseDelayMs) || baseDelayMs < 0 || !Number.isInteger(maxDelayMs) || maxDelayMs < baseDelayMs) throw new RangeError("Retry delays must be non-negative integers with maxDelayMs >= baseDelayMs.");
   const target = new URL(url);
-  if (target.protocol !== "https:" && target.hostname !== "localhost") throw new TypeError("Webhook delivery requires HTTPS except on localhost.");
+  if (target.protocol !== "https:" || target.port && target.port !== "443") throw new TypeError("Webhook delivery requires HTTPS on the standard port.");
   if (target.username || target.password) throw new TypeError("Webhook URL must not contain credentials.");
+  if (!allowedHosts.map(host => host.toLowerCase()).includes(target.hostname.toLowerCase())) throw new TypeError("Webhook destination host is not allow-listed.");
 
   let lastStatus = 0;
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {

@@ -29,7 +29,7 @@ Run tests with `node --test integrations/examples/openbsp-client.test.mjs`.
 - `deno-webhook.ts` verifies the raw request body using the pinned Standard Webhooks package. Set `OPENBSP_WEBHOOK_SIGNING_SECRET` as a runtime secret. It is a verification-only sample; it does not route inbound/outbound messages.
 - `webhook-guard.mjs` provides a dependency-free Standard Webhooks verifier for Node 22+/Deno-compatible Web Crypto runtimes, bounded retry delivery, and a durable-store idempotency contract.
 - `claimWebhookEvent` deliberately requires an injected atomic `insertIfAbsent` implementation backed by a database unique constraint or equivalent durable primitive. An in-memory Map is not a production deduplication store.
-- `deliverWithRetry` retries network failures, timeouts, HTTP 408/425/429 and 5xx responses with bounded exponential backoff. Permanent 4xx responses are not retried. Use a stable delivery ID and receiver-side idempotency key for outbound retries.
+- `deliverWithRetry` requires an exact destination-host allow-list, HTTPS on port 443, rejects redirects, and retries only transient network/408/425/429/5xx failures with capped exponential backoff. Permanent 4xx responses are not retried.
 
 Run the full webhook suite with:
 

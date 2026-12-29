@@ -50,6 +50,7 @@ test("retries transient delivery errors with bounded backoff and succeeds", asyn
   let calls = 0;
   const waits = [];
   const result = await deliverWithRetry("https://receiver.example/webhook", { method: "POST" }, {
+    allowedHosts: ["receiver.example"],
     fetchImpl: async () => new Response(null, { status: ++calls < 3 ? 503 : 204 }),
     sleep: async ms => waits.push(ms),
   });
@@ -59,13 +60,14 @@ test("retries transient delivery errors with bounded backoff and succeeds", asyn
 
 test("does not retry permanent 4xx failures", async () => {
   let calls = 0;
-  await assert.rejects(deliverWithRetry("https://receiver.example/webhook", {}, { fetchImpl: async () => { calls++; return new Response("", { status: 403 }); }, sleep: async () => {} }), error => error instanceof WebhookDeliveryError && error.status === 403 && error.attempts === 1);
+  await assert.rejects(deliverWithRetry("https://receiver.example/webhook", {}, { allowedHosts: ["receiver.example"], fetchImpl: async () => { calls++; return new Response("", { status: 403 }); }, sleep: async () => {} }), error => error instanceof WebhookDeliveryError && error.status === 403 && error.attempts === 1);
   assert.equal(calls, 1);
 });
 
 test("aborts timed-out attempts and retries within the attempt budget", async () => {
   let calls = 0;
   const result = await deliverWithRetry("https://receiver.example/webhook", {}, {
+    allowedHosts: ["receiver.example"],
     timeoutMs: 100,
     fetchImpl: (_url, options) => new Promise((resolve, reject) => {
       calls++;
@@ -76,6 +78,13 @@ test("aborts timed-out attempts and retries within the attempt budget", async ()
   });
   assert.equal(result.attempts, 2);
   assert.equal(calls, 2);
+});
+
+test("rejects server-side delivery to unlisted hosts and unsafe URLs", async () => {
+  const fetchImpl = async () => new Response("ok");
+  await assert.rejects(deliverWithRetry("https://unlisted.example/webhook", {}, { allowedHosts: ["receiver.example"], fetchImpl }), TypeError);
+  await assert.rejects(deliverWithRetry("http://receiver.example/webhook", {}, { allowedHosts: ["receiver.example"], fetchImpl }), TypeError);
+  await assert.rejects(deliverWithRetry("https://user:pass@receiver.example/webhook", {}, { allowedHosts: ["receiver.example"], fetchImpl }), TypeError);
 });
 
 test("sanitizes operational logs and excludes payload or credentials", () => {
