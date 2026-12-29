@@ -28,6 +28,12 @@ jobs:
           if [ -f showcase/media-studio/validate.mjs ]; then
             node showcase/media-studio/validate.mjs
           fi
+      - name: Test OpenBSP client when present
+        run: |
+          if [ -f integrations/examples/openbsp-client.test.mjs ]; then
+            node --check integrations/examples/openbsp-client.mjs
+            node --test integrations/examples/openbsp-client.test.mjs
+          fi
       - name: Check JavaScript modules
         run: |
           node --check site/build-index.mjs
