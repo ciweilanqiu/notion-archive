@@ -121,3 +121,14 @@ The Profile & Presence tab adds editable local profile identity, handle and bio,
 | 60 | Live event log | Bounded 30-entry local activity log |
 | 61 | Profile favorites | Save profile presets in local browser storage |
 | 62 | Profile image tools | Local avatar/banner preview and profile export |
+
+
+## Live Motion Studio
+
+- Particle Universe: pointer-reactive canvas with nebula, network, orbit and matrix modes.
+- Orbital Playground: animated CSS planet orbits with speed and pause controls.
+- Audio Visualizer: locally synthesized oscillator and Web Audio spectrum bars; no microphone permission or upload.
+- Live Pulse & Session: live local clock, session uptime, and browser-local visit counter.
+- Live Activity Stream: continuously updating demo events and user-triggered local events.
+
+All metrics and activity feed entries are local to the current browser. They are not shared visitor analytics or cross-device presence. The animation loop pauses when the tab is hidden and honors reduced-motion preferences.

@@ -9,6 +9,7 @@ for (const file of ["index.html", "styles.css", "app.js", "README.md"]) {
 }
 const html = readFileSync(resolve(root, "index.html"), "utf8");
 const js = readFileSync(resolve(root, "app.js"), "utf8");
+const liveJs = readFileSync(resolve(root, "live-motion.js"), "utf8");
 const css = readFileSync(resolve(root, "styles.css"), "utf8");
 const readme = readFileSync(resolve(root, "README.md"), "utf8");
 
@@ -20,7 +21,7 @@ for (const id of [
   "stopwatchDisplay", "countdownDisplay", "jsonInput", "base64Input",
   "urlInput", "hashInput", "colorPicker", "contrastFg", "markdownInput",
   "notesInput", "imageCanvas", "drawCanvas", "unitType", "diceRoll",
-  "coinFlip", "typingInput", "toneStart", "profileName", "tzAdd", "presenceStatus", "alwaysIdle", "rpcGenerate", "embedLoad", "iconPicker", "decorApply", "botRun", "profileLogs"
+  "coinFlip", "typingInput", "toneStart", "profileName", "tzAdd", "presenceStatus", "alwaysIdle", "rpcGenerate", "embedLoad", "iconPicker", "decorApply", "botRun", "profileLogs", "universeCanvas", "particleSpeed", "particleCount", "particleMode", "audioCanvas", "audioStart", "pulseClock", "motionFeed"
 ]) {
   assert.ok(idSet.has(id), "Required interactive control is missing: " + id);
 }
@@ -55,3 +56,16 @@ assert.match(js, /RPC preview generated/);
 assert.match(js, /Bot command:/);
 assert.match(js, /ruang-profile-onboarding/);
 console.log("Profile & Presence validation passed: timezone, profile, presence, RPC preview, safe embeds, icons, badges, decor, bot, logs and favorites.");
+
+assert.match(html, /data-tab="live"/);
+assert.match(html, /live-motion\.js/);
+assert.match(readme, /Live Motion Studio/);
+console.log("Live Motion Studio validation passed: canvas, audio, session and activity controls.");
+
+assert.match(liveJs, /requestAnimationFrame/);
+assert.match(liveJs, /AudioContext/);
+assert.match(liveJs, /visibilitychange/);
+assert.match(liveJs, /prefers-reduced-motion/);
+assert.doesNotMatch(liveJs, /getUserMedia/);
+assert.match(css, /orbitSpin/);
+console.log("Live Motion runtime validation passed: animation lifecycle, reduced motion, local audio, and no microphone capture.");
