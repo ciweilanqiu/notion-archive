@@ -21,9 +21,9 @@ function lzwEncode(indices) {
   const output = [];
   let bitBuffer = 0;
   let bitCount = 0;
-  let codeSize = 9;
-  let nextCode = 258;
-  let dictionary = new Map();
+  const codeSize = 9;
+  const clearCode = 256;
+  const endCode = 257;
 
   const writeCode = code => {
     bitBuffer |= code << bitCount;
@@ -35,42 +35,14 @@ function lzwEncode(indices) {
     }
   };
 
-  const reset = () => {
-    dictionary = new Map();
-    codeSize = 9;
-    nextCode = 258;
-  };
-
-  writeCode(256);
-  if (!indices.length) {
-    writeCode(257);
-    if (bitCount) output.push(bitBuffer & 255);
-    return Uint8Array.from(output);
+  // Literal-only LZW keeps a fixed 9-bit width. A clear code every 200
+  // pixels resets the decoder dictionary before it reaches the 9-bit limit.
+  // This trades compression ratio for a small, dependency-free, predictable encoder.
+  for (let i = 0; i < indices.length; i++) {
+    if (i % 200 === 0) writeCode(clearCode);
+    writeCode(indices[i]);
   }
-
-  let prefix = indices[0];
-  for (let i = 1; i < indices.length; i++) {
-    const symbol = indices[i];
-    const key = prefix * 256 + symbol;
-    const found = dictionary.get(key);
-    if (found !== undefined) {
-      prefix = found;
-      continue;
-    }
-
-    writeCode(prefix);
-    if (nextCode < 4096) {
-      dictionary.set(key, nextCode++);
-      if (nextCode === (1 << codeSize) && codeSize < 12) codeSize++;
-    } else {
-      writeCode(256);
-      reset();
-    }
-    prefix = symbol;
-  }
-
-  writeCode(prefix);
-  writeCode(257);
+  writeCode(endCode);
   if (bitCount) output.push(bitBuffer & 255);
   return Uint8Array.from(output);
 }
