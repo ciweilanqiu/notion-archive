@@ -29,5 +29,5 @@ assert.match(js, /ruang-hub-gif-favorites/);
 assert.match(js, /createObjectURL/);
 assert.match(css, /prefers-reduced-motion/);
 assert.match(readme, /\| 42 \| Theme switcher \|/);
-assert.match(js, /giphy\.com\/embed/);
+assert.ok(js.includes("https://giphy.com/embed/"), "GIPHY embed host not configured");
 console.log("Interactive Hub validation passed: files, unique IDs, required controls, GIF embeds, local utilities, and documentation.");
