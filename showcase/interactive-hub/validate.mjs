@@ -20,7 +20,7 @@ for (const id of [
   "stopwatchDisplay", "countdownDisplay", "jsonInput", "base64Input",
   "urlInput", "hashInput", "colorPicker", "contrastFg", "markdownInput",
   "notesInput", "imageCanvas", "drawCanvas", "unitType", "diceRoll",
-  "coinFlip", "typingInput", "toneStart", "profileName", "tzAdd", "presenceStatus", "alwaysIdle", "rpcGenerate", "embedLoad", "iconPicker", "decorApply", "botRun", "profileLogs"
+  "coinFlip", "typingInput", "toneStart", "profileName", "tzAdd", "presenceStatus", "alwaysIdle", "rpcGenerate", "embedLoad", "iconPicker", "decorApply", "botRun", "profileLogs", "universeCanvas", "particleSpeed", "particleCount", "particleMode", "audioCanvas", "audioStart", "pulseClock", "motionFeed"
 ]) {
   assert.ok(idSet.has(id), "Required interactive control is missing: " + id);
 }
@@ -55,3 +55,8 @@ assert.match(js, /RPC preview generated/);
 assert.match(js, /Bot command:/);
 assert.match(js, /ruang-profile-onboarding/);
 console.log("Profile & Presence validation passed: timezone, profile, presence, RPC preview, safe embeds, icons, badges, decor, bot, logs and favorites.");
+
+assert.match(html, /data-tab="live"/);
+assert.match(html, /live-motion\.js/);
+assert.match(readme, /Live Motion Studio/);
+console.log("Live Motion Studio validation passed: canvas, audio, session and activity controls.");
