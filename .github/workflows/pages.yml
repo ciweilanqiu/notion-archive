@@ -66,6 +66,8 @@ jobs:
           cp site/workspace.html _site/workspace.html
           cp site/manifest.webmanifest _site/manifest.webmanifest
           cp site/sw.js _site/sw.js
+          mkdir -p _site/site
+          cp site/README.md site/FEATURES.md site/OPEN_SOURCE_INSPIRATION.md _site/site/
 
           cp showcase/index.html _site/showcase/index.html
           cp showcase/README.md _site/showcase/README.md
