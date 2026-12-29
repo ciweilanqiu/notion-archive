@@ -12,8 +12,20 @@ Open the [Integration Hub page](index.html) from this directory. After the next 
 - URL normalization that rejects embedded credentials, query strings, fragments, non-HTTPS remote origins, non-HTTP(S) schemes, remote IP literals, and private/local hostname suffixes.
 - Unauthenticated, same-origin GET probes with bounded timeouts, no browser credentials, no referrer, CORS mode, no-store cache policy, and redirects rejected.
 - Probe path validation that rejects malformed encoding and dot-segment traversal.
+- Synthetic adapter contract fixtures for HTTP 401/403, 429, 500 and 504 outcomes, plus timeout, redirect, origin and DNS trust-boundary cases.
 - A browser UI with upstream/documentation links, local URL preferences, and connection feedback.
-- Automated tests for normal URLs, private-address literals, unsafe suffixes, redirect failures, timeout limits, origin escapes, path traversal and the DNS-rebinding trust boundary.
+
+## Adapter contract behavior
+
+The probe reports only the HTTP status and a generic message. It does not read or return upstream response bodies, retry authorization failures, or retry rate limits. A 401/403 means the health endpoint did not permit an unauthenticated check; 429 means the caller should respect the service's rate policy; 5xx indicates an upstream failure. The hub does not infer that a service is down from a CORS or network error.
+
+Run the tests with:
+
+```bash
+node --test integrations/hub/client.test.mjs
+```
+
+The fixtures use synthetic status codes and response bodies. They do not make network requests and contain no credentials.
 
 ## DNS rebinding and trust boundary
 
@@ -25,9 +37,8 @@ Do not use this browser probe for untrusted hostnames or services reachable only
 
 - No API key, password, cookie, OAuth token, service-role key, or deploy token is accepted by the browser.
 - No automatic provisioning, deployment, database mutation, account creation, or write API is performed.
-- A failed browser probe may be caused by CORS or network restrictions; it is not proof that a service is down.
 - A successful health probe does not prove authentication, authorization, tenant isolation, or production readiness.
-- Services without a generic health endpoint (Hoppscotch, Excalidraw, AppFlowy, Mermaid, Playwright, Uptime Kuma) use documented link/package/export workflows rather than invented endpoints.
+- Services without a generic health endpoint use documented link/package/export workflows rather than invented endpoints.
 
 ## Add a production adapter safely
 
