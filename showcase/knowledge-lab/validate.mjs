@@ -59,7 +59,8 @@ const diff=worker.diffLines("alpha\nold line\nomega","alpha\nnew line\nomega\nen
 assert.equal(diff.filter(line=>line.type==="removed").length,1);
 assert.equal(diff.filter(line=>line.type==="added").length,2);
 assert.equal(diff.filter(line=>line.type==="equal").length,2);
-assert.throws(()=>worker.diffLines("a\nb\nc","a\nb\nc",4),/too large/);
+const largeText=Array(1100).fill("x").join("\n");
+assert.throws(()=>worker.diffLines(largeText,largeText),/terlalu besar/);
 
 const health=await worker.handle(new Request("https://api.example/health"),{DB:{prepare:()=>({first:async()=>({ok:1})})}});
 assert.equal(health.status,200);
