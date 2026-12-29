@@ -9,6 +9,7 @@ for (const file of ["index.html", "styles.css", "app.js", "README.md"]) {
 }
 const html = readFileSync(resolve(root, "index.html"), "utf8");
 const js = readFileSync(resolve(root, "app.js"), "utf8");
+const liveJs = readFileSync(resolve(root, "live-motion.js"), "utf8");
 const css = readFileSync(resolve(root, "styles.css"), "utf8");
 const readme = readFileSync(resolve(root, "README.md"), "utf8");
 
@@ -60,3 +61,11 @@ assert.match(html, /data-tab="live"/);
 assert.match(html, /live-motion\.js/);
 assert.match(readme, /Live Motion Studio/);
 console.log("Live Motion Studio validation passed: canvas, audio, session and activity controls.");
+
+assert.match(liveJs, /requestAnimationFrame/);
+assert.match(liveJs, /AudioContext/);
+assert.match(liveJs, /visibilitychange/);
+assert.match(liveJs, /prefers-reduced-motion/);
+assert.doesNotMatch(liveJs, /getUserMedia/);
+assert.match(css, /orbitSpin/);
+console.log("Live Motion runtime validation passed: animation lifecycle, reduced motion, local audio, and no microphone capture.");
