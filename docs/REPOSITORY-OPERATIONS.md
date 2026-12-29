@@ -27,3 +27,6 @@ All workflows use narrow permissions and explicit triggers. No scheduled workflo
 - Never commit API keys, access tokens, private exports, customer messages or media supplied for private use.
 - Add tests for behavior and update the shipped-feature register only after the implementation is real.
 - Prefer small PRs with a clear purpose, test evidence and rollback note.
+
+
+GitHub's Dependency Review action requires the repository Dependency Graph feature to be enabled. This repository's current setting does not expose that feature to the workflow, so the local manifest audit is used instead. Enable Dependency Graph in repository security settings before reintroducing the hosted Dependency Review action.

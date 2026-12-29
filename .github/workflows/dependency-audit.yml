@@ -1,0 +1,26 @@
+name: Dependency Manifest Audit
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dependency-audit-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout including pinned upstream source
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate manifests and lockfiles
+        run: node scripts/check-dependency-manifests.mjs
